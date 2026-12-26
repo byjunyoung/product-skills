@@ -74,7 +74,7 @@ flowchart LR
 | `/product:design` | Draws the screens and makes every change to them, on a Figma page or in an HTML file: missing screens, what leads where, colours on their tokens, repairs of what a review found |
 | `/product:review` | Reviews the spec and the design together, and changes neither: gaps and contradictions, rules, usability, what one has and the other lacks. Then lists the tasks that have to change with them |
 | `/product:prototype` | Turns a design into one page you can press and type into |
-| `/product:code` | Puts a design into your product's code, as a pull request (a proposed change) |
+| `/product:code` | Puts a design into your product's code, as a pull request (a proposed change). In a project of your own it also builds the server behind the screen, the part that keeps the data |
 | `/product:qa` | Checks a running build against its design and against the done conditions of its task, with a picture for every line |
 | `/product:whats-new` | A short release note: tells the people a release reaches what changed: where, for whom, what they have to do, and a GIF of the real screen for every change |
 | `/product:slides` | Makes a presentation from a document or numbers, on your own template: in Figma Slides, or as an HTML file that prints to PDF |

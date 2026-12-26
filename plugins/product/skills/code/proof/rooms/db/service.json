@@ -1,0 +1,5 @@
+{
+  "max_rows": 100,
+  "statement_timeout_ms": 5000,
+  "timezone": "UTC"
+}

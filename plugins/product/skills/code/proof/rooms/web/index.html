@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooms</title>
+<link rel="stylesheet" href="style.css">
+<header><h1>Rooms</h1><nav><a href="help.html">Help</a> <a href="privacy.html">Privacy</a></nav></header>
+<main>
+  <form id="book" hidden>
+    <h2>Book a room</h2>
+    <label>Room <select name="room"></select></label>
+    <label>Day <input name="day" type="date" required></label>
+    <label>From <input name="from" type="time" step="900" required></label>
+    <label>To <input name="to" type="time" step="900" required></label>
+    <label>What for <input name="title" maxlength="80" required></label>
+    <button>Book</button>
+    <p class="message" role="status"></p>
+  </form>
+  <p id="signin">To book a room, open the link in your sign-in mail.</p>
+  <h2>Coming up</h2>
+  <ul id="list"></ul>
+</main>
+<script type="module" src="app.js"></script>
+</html>

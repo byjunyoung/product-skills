@@ -1,6 +1,6 @@
 # The server's half in `/product:code`
 
-**Status**: accepted, being built. Nothing in the plugin has changed yet.
+**Status**: built much shorter than designed here. Claude without the skill caught all eight planted faults, twice, so by the last rule of *How it is proved* only the stops, the order of going out and what both runs lacked went into `skills/code/SKILL.md`. There is no `server.md`, no `screen.md` and no `code.release`. The runs: `skills/code/proof/run-2026-12-27.md`.
 
 ## The gap
 

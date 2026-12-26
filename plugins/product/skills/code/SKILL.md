@@ -1,6 +1,6 @@
 ---
 name: code
-description: Puts a design into the product's own code as a branch and a pull request that follow that code's conventions, for a change or a new screen, from a Figma design, an HTML design or pictures, checked in a browser before anybody is asked to merge. Triggers - "/product:code", "implement this screen", "apply this design to the code", "open a pull request for this design", "시안 코드에 반영해줘", "시안대로 구현해줘", "디자인 코드로 옮겨줘".
+description: Puts a design or a spec entry into the product's own code as a branch and a pull request that follow that code's conventions, the screen and, where the server is yours, the part behind it, checked in a browser before anybody is asked to merge. Triggers - "/product:code", "implement this screen", "apply this design to the code", "open a pull request for this design", "build this feature with its server", "시안 코드에 반영해줘", "시안대로 구현해줘", "디자인 코드로 옮겨줘", "서버까지 만들어줘".
 allowed-tools: AskUserQuestion, Bash, Read, Write, Edit, Glob, Grep, Skill, mcp__plugin_figma_figma__get_design_context, mcp__plugin_figma_figma__get_screenshot, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_variable_defs, mcp__plugin_figma_figma__create_session, mcp__plugin_figma_figma__use_figma, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__browser_batch, mcp__claude-in-chrome__javascript_tool, mcp__claude-in-chrome__read_console_messages
 ---
 
@@ -13,6 +13,7 @@ allowed-tools: AskUserQuestion, Bash, Read, Write, Edit, Glob, Grep, Skill, mcp_
 ## When to invoke
 
 - A design, or a change to one, has to go into the product's repository
+- A feature of the spec needs something kept or refused behind the screen, in a project of your own
 
 ## When NOT to invoke
 
@@ -75,6 +76,32 @@ Repository and branch; the files, a line each; the table as it came out; what th
 After the go: the branch from the up-to-date default one, only the files in the preview, `git push`, `gh pr create` with `--body-file`. Its text has the design's link, the scope, the table, how it was checked and what is left. Then stop: merging is somebody else's go.
 
 **No `gh`, not logged in, or the code is not on GitHub**: the branch and the commit are made as they are, and pushed where there is somewhere to push. The text of the pull request goes into the reply, with the address that opens one where the push printed it. No repository at all: the files are changed after the go, and the table is the record.
+
+## The server behind the screen
+
+Where something has to be kept, shared between people, or refused whoever asks. Say in one line which halves the request needs. A screen that gets what it needs already leaves the server alone.
+
+**Whose it is** decides how far this goes. It is the person's own where nobody else has committed to the repository or merged in it, programs aside. Otherwise, and where it cannot be told, it is somebody else's: read its code where you may, and write a task with `/product:task` instead.
+
+- **Live, the service real people use, is only read.** Nothing is tried there, not even in a step that is taken back afterwards, and nobody's sign-in is read. Rules are tried on a database on this computer, set up with the rights live gives
+- **A change to the data is a file in the repository.** It adds. What nothing uses any more is taken away later, with a go of its own
+- **The tests of the rules stay in the repository**, run by its own test command: one for each rule, seen to fail with the rule taken out. Tests in a scratch folder are gone at the next change. Where they need a package the project does not have, it goes in as one for development only, and the preview names it
+- **What nobody decided is listed as assumed.** Before the preview, hold every rule you built against the spec and the decisions. One that stands in neither goes into the spec marked *(assumed)* and into the message as a question with your answer, not as a fact
+
+The preview has four more parts, in plain words: each rule and what happened when it was tried; what happens to the data that is there, in numbers; who can see or change something they could not before; what cannot be undone. Under it, always:
+
+```
+Assumed, nobody decided it:  {rule}. Say if it should be otherwise
+```
+
+**Going out is a go of its own**, after the one for the pull request, and only in the person's own project. In this order, and a step that fails stops the rest:
+
+1. A copy of the data outside the repository, where a step can lose any
+2. The server gets what is new. The page that is live now still works
+3. The new page goes out
+4. One real use, with the person's own account, named beforehand
+
+Asked about by themselves, never inside a go: deleting or rewriting data, opening something to more people, anything that costs money.
 
 ## Ends with
 

@@ -1,5 +1,9 @@
 # product
 
+## 1.3.0 — 2026-12-27
+
+- **`/product:code` builds the server behind the screen too, in a project of your own.** It ended at the screen, and what a screen promises is kept behind it. The part is short on purpose: tried twice on an invented project with eight planted faults, Claude without the skill caught all eight. So only what is a decision, or was missing both times, is written down. The live service is only read, going out is a go of its own in a fixed order, the tests of the rules stay in the repository, and a rule nobody decided is said to be assumed, which one trial did for most of them and not for all. Somebody else's server still gets a task
+
 ## 1.2.1 — 2026-12-26
 
 Gaps found by writing for real, to a design file and a tracker, with 1.2.0.

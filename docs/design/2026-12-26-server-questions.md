@@ -1,6 +1,6 @@
 # What the server has to be told
 
-**Status**: proposed. Nothing in the plugin has changed.
+**Status**: tried once, not shown to be better, not built. The five lines in `prd/coherence.md` stay. See *What the trial showed*.
 
 ## The gap
 
@@ -87,3 +87,21 @@ It is filed after the spec is settled and the screen is done, unless the setting
 | Not needed | No more than one for each one found |
 
 Below that the list is rewritten once and tried on further questions, or dropped. The record holds the counts and an invented example, not the questions and specs that were used.
+
+## What the trial showed
+
+2026-12-27, one run for each list, on three specs as they stood before the work began, with 32 questions that came up afterwards. A third reader compared, without knowing which list was which.
+
+| | Five lines, as today | The ten |
+|---|---|---|
+| Questions raised, at most fifteen a spec | 45 | 45 |
+| Of the 6 that could have been asked from the spec alone and were for planning | 4 | 3 |
+| Of all 32 | 6 | 5 |
+| Raised and not needed | 6 | 1 |
+
+**It proves nothing either way.** The test asked for at least ten questions that could have been asked early, and there were six. What it does show:
+
+- The ten did not find more. Fewer needless questions is one run, not a result
+- 26 of the 32 could not have been asked from the spec: they needed the finished screens, the code or live data. A better list for the spec does not reach those
+
+So the five lines are not replaced. Taking this up again needs specs with more questions of the early kind, and more than one run for each list.

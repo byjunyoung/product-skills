@@ -6,7 +6,7 @@
 
 `/product:code` ends at the screen. What comes next is somebody else's: the part that keeps the data, applies the rules and ships it. That person starts from the spec, the design and a task, and comes back with questions.
 
-About forty messages in which a server developer, or an agent working for one, answered or asked a designer were read. The questions are seldom about tables or calls. Nearly all are **rules nobody had decided**, which only shows once somebody has to write them down exactly. The developer said repeatedly that where a value is kept is theirs to choose.
+Those questions are seldom about tables or calls. Nearly all are **rules nobody had decided**, which only shows once somebody has to write them down exactly. Where a value is kept is for whoever builds it to choose.
 
 So the thing to hand over is not a data model. It is decisions.
 

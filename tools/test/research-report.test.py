@@ -95,15 +95,15 @@ with tempfile.TemporaryDirectory() as t:
     refused("an action on no theme there is", "T9", lambda d: d["actions"][0].update(themes=["T9"]))
     refused("a priority that is not in the list", "someday", lambda d: d["actions"][0].update(when="someday"))
 
-    (study / "who.csv").write_text("code,name,contact\nP1,Alma Quist,555-0100\nP2,김민지,min@example.com\n")
+    (study / "who.csv").write_text("code,name,contact\nP1,Alma Quist,555-0100\nP2,김새봄,min@example.com\n")
     r, page = build()
     check("names that are not in it do not stop it", r.returncode == 0, r.stderr)
-    for label, text in (("a name", "Told by Alma Quist"), ("a contact written another way", "call 555 0100"), ("a Korean name", "김민지님이 말함")):
+    for label, text in (("a name", "Told by Alma Quist"), ("a contact written another way", "call 555 0100"), ("a Korean name", "김새봄님이 말함")):
         r, page = build(lambda d: d["answer"].append(text))
         check(f"{label} from who.csv is refused, and not repeated",
-              r.returncode == 1 and not page and "answer" in r.stderr and "Quist" not in r.stderr and "0100" not in r.stderr and "김민지" not in r.stderr, r.stderr)
-    r, page = build(lambda d: d["answer"].append("민지 씨가 말함"))
-    check("a given name alone is a warning", r.returncode == 0 and "warning" in r.stderr and "민지" not in r.stderr, r.stderr)
+              r.returncode == 1 and not page and "answer" in r.stderr and "Quist" not in r.stderr and "0100" not in r.stderr and "김새봄" not in r.stderr, r.stderr)
+    r, page = build(lambda d: d["answer"].append("새봄 씨가 말함"))
+    check("a given name alone is a warning", r.returncode == 0 and "warning" in r.stderr and "새봄" not in r.stderr, r.stderr)
     (study / "records" / "P2.md").write_text(RECORDS["P2"].replace("paid, then", "Alma Quist paid, then"))
     r, page = build()
     check("a name inside a cited record is refused, by the record's id", r.returncode == 1 and "P2-01" in r.stderr, r.stderr)

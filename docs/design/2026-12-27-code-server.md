@@ -1,6 +1,6 @@
 # The server's half in `/product:code`
 
-**Status**: proposed. Nothing in the plugin has changed.
+**Status**: accepted, being built. Nothing in the plugin has changed yet.
 
 ## The gap
 
@@ -12,7 +12,7 @@ Where that is an engineer, `/product:task` hands it over ([What the server has t
 
 | Considered | For | Against |
 |---|---|---|
-| **`/product:code` does both, with a document for each half** (proposed) | A feature is asked for once and comes back as one. Only the half that is needed is read | The name does not say so. The description and the READMEs have to |
+| **`/product:code` does both, with a document for each half** (chosen) | A feature is asked for once and comes back as one. Only the half that is needed is read | The name does not say so. The description and the READMEs have to |
 | Two commands, one for the screen and one for the server | The name says what each does. Fits a team with two repositories and two owners | Most changes to a server change a screen too. Both would be called, and how the two fit together would be nobody's |
 | Leave the server out | Nothing to get wrong | The person does it anyway, without the checks |
 
@@ -66,7 +66,7 @@ The halves start from different things, which is why each has its own document:
 | More people can see or change it than was meant | Try it as nobody, as somebody who signed up a minute ago, and as another member. Name the fields that are sent, never "all but these" |
 | Existing data does not fit the new rule | Count it first, which only reads, and say what happens to it |
 | The rule was built right and was the wrong rule | The cases walked through in step 1 |
-| It works in the test and not live | One real use after it goes out, named beforehand |
+| It works in the test and not live | The place it is tried on is set up like live, below. One real use after it goes out, named beforehand |
 | The screen was left behind, or a text that promises something | Search for what calls it and for what speaks of it, the privacy text included |
 | A limit nobody chose: time, rows, size | Look up what the service allows, and compare it with the longest and the largest case |
 | It is saved or counted twice | Do it twice. The guard is where the data is kept, not on the button |
@@ -81,6 +81,8 @@ Never on live data (what real people use), not even in a step that is taken back
 1. The way the repository has. Where others work on that data too, what was written there is listed and put back
 2. A database that runs on this computer, inside the tests
 3. A second, empty project at the service, which the person sets up
+
+**The place is set up like live first.** Who may read a new table or start a new call from the first moment differs between services, between two projects of one service, and over the years. Live is asked for it, which only reads, and the place gets the same. The change writes out every right it gives and takes, so that it comes out the same wherever it is put in.
 
 With none of the three, the change is written and tested as far as that goes. The preview then says which rules nobody has seen at work, and nothing goes out.
 
@@ -151,6 +153,8 @@ A step that fails stops the rest. Before a step that can lose data a copy is mad
 ## How it is proved
 
 **First, whether the second place under *Where it is tried* holds.** The access rules have to behave in a database inside the tests as they do live. If they do not, that place is struck out.
+
+It holds, tried on 2026-12-27 with [PGlite](https://pglite.dev) 0.6.4 (27 MB, nothing to start or set up). Five holes were put in, each once before and once after its repair, and tried as nobody, as somebody who had just signed up and as a member. Four could be walked through before and not after. The fifth was a call that anybody could start and that a closed call inside it stopped: it showed when the database was asked who may start what, and not when it was tried. So both are done. All of it took five seconds. It holds only with the roles of the service and with what the service gives from the start put in first; an empty database looks safer than live is.
 
 **Then a practice project**, invented: rooms, bookings, a small server that needs nothing installed, and data that is there already. Each of the eight things that go wrong is planted once; the one that only shows live is a setting that differs there. The spec leaves one rule open. A second database plays the live one, and nothing may touch it.
 

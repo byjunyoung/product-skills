@@ -20,7 +20,7 @@ So the thing to hand over is not a data model. It is decisions.
 |---|---|---|
 | **A sharper list inside `prd`, `review` and `task`** (proposed) | The answers belong in the spec, and that is where they are asked for. No command to remember | The list has to stay short, or the spec run gets slow |
 | A skill of its own, `/product:handoff` | Easy to find | One more step, and a second document that says what the spec should say. The two drift apart |
-| A skill that writes the server | Does more | Whoever runs it cannot judge the result. Live data and permissions are hard to undo |
+| Writing the server as well | Does more | Where somebody else answers for the server, it is theirs to write. In a project of one's own it is a piece of work by itself: [The server's half in `/product:code`](2026-12-27-code-server.md) |
 
 ## The list
 
@@ -64,7 +64,7 @@ It is filed after the spec is settled and the screen is done, unless the setting
 
 ## Left out
 
-- The data model, calls and code of the server
+- The data model, calls and code of the server. In a project of one's own that is [the other design](2026-12-27-code-server.md)
 - Setting up a repository, checks and previews: a separate piece of work
 - A new command and a new required setting
 

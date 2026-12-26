@@ -6,7 +6,7 @@
 
 `/product:code` ends at the screen. What comes next is somebody else's: the part that keeps the data, applies the rules and ships it. That person starts from the spec, the design and a task, and comes back with questions.
 
-Those questions are seldom about tables or calls. Nearly all are **rules nobody had decided**, which only shows once somebody has to write them down exactly. Where a value is kept is for whoever builds it to choose.
+Few of those questions are about tables or calls. Most are **rules nobody had decided**, which only shows once somebody has to write them down exactly. Where a value is kept is for whoever builds it to choose.
 
 So the thing to hand over is not a data model. It is decisions.
 
@@ -18,26 +18,33 @@ So the thing to hand over is not a data model. It is decisions.
 
 | Considered | For | Against |
 |---|---|---|
-| **A sharper list inside `prd`, `review` and `task`** (proposed) | The answers belong in the spec, and that is where they are asked for. No command to remember | The list has to stay short, or the spec run gets slow |
+| **A sharper list in the place of the five lines** (proposed) | The answers belong in the spec, and that is where they are asked for. No command to remember, no second list | It has to stay short, or the spec run gets slow |
+| The same list in a document of its own | Easy to point to | Half of it repeats what `coherence.md` checks already. Two lists drift apart |
 | A skill of its own, `/product:handoff` | Easy to find | One more step, and a second document that says what the spec should say. The two drift apart |
 | Writing the server as well | Does more | Where somebody else answers for the server, it is theirs to write. In a project of one's own it is a piece of work by itself: [The server's half in `/product:code`](2026-12-27-code-server.md) |
 
 ## The list
 
-One document, `_common/server.md`, read by three skills. Each question is asked only where it applies, and a question that does not change what anybody sees or can do is not asked.
+It takes the place of the five lines in `prd/coherence.md`, which `prd` and `review` read today. What an item further up in that document asks already is said once, in the sharper words. Each question is asked only where it applies, and a question that does not change what anybody sees or can do is not asked.
+
+They stand in the order in which they come up, the most frequent first.
 
 | # | Question | Example, invented |
 |---|---|---|
-| 1 | **What exactly is counted?** A number on a screen: which items are in it, which are not, what stands there at zero | "12 rooms affected": also the rooms that are closed for repairs? |
-| 2 | **What exactly is searched?** Which fields, whole or part | The booking search finds the title. The note as well? |
-| 3 | **What if two states meet?** A thing made of others, when one of them is off, sold out or gone | A package of room and projector, and the projector is broken |
-| 4 | **Where does the first value come from, and does it follow?** On making it, on making it again, on reset, and when the original changes later | A branch's price starts as the head office's. The head office raises it |
+| 1 | **What if two states or two rules meet?** Also a thing made of others, when one of them is off, sold out or gone | A package of room and projector, and the projector is broken |
+| 2 | **Where does the first value come from, and does it follow?** On making it, on making it again after it was deleted, on reset, and when the original changes later | A branch's price starts as the head office's. The head office raises it |
+| 3 | **What exactly does this word mean?** A word that decides something: a state, a format, "active", "recent" | "The code has the wrong format." Which one is right? |
+| 4 | **Who else reads this?** Another app, a device, an older version still in use | The door display still runs last year's version |
 | 5 | **What does the existing data do that the new rule forbids?** Shown, changed, or left | New bookings have one contact. Old ones have two |
-| 6 | **Is it refused, or only not offered?** Whether the rule holds when the request does not come from this screen | The form hides past dates. May another system send one? |
-| 7 | **How long, how many, how often?** What is kept and until when, the most that can be done at once, when a count starts again | A failed import is listed. For how long? |
-| 8 | **What if it never ends?** Something waiting on a signal that does not come, and who can clear it | A room stays "in use" because the sensor died |
-| 9 | **What if half of it works?** Many at once: keep what worked or undo it all, and what the person is told | 40 of 50 bookings were moved |
-| 10 | **Who else reads this?** Another app, a device, an older version still in use | The door display still runs last year's version |
+| 6 | **How long, how many, how often?** What is kept and until when, the most at once, and whether it comes again | A failed import is listed. For how long? |
+| 7 | **What if there is nothing?** Nothing entered, nobody chosen, zero, a figure that was never collected: whether that is allowed, and what stands there | A room without a photo |
+| 8 | **What exactly is counted?** Which items are in the number and which are not | "12 rooms affected": also the rooms that are closed for repairs? |
+| 9 | **What does the person see when it does not work?** Also for a reason nobody expected | The mail service is down while a booking is made |
+| 10 | **Who may see it, and who may do it?** | Does the search show a guest's phone number to the front desk? |
+
+How it looks, and two documents that disagree, come up as often. `/product:design` and the first part of `coherence.md` have those.
+
+Four more come up too seldom to be asked every time. *What if it never ends* is item 7 of `coherence.md`. *Is it refused, or only not offered*, *what if half of it works* and *what exactly is searched* are for whoever builds the server, and go to [its half of `code`](2026-12-27-code-server.md).
 
 Two are not for the spec, and are told apart: *which table, which call* is the developer's, and *what is so today* is looked up, by asking the developer or reading the code, and never guessed.
 
@@ -49,7 +56,7 @@ Two are not for the spec, and are told apart: *which table, which call* is the d
 /product:task     writes the server's half    → a task that says what is needed, not how
 ```
 
-- **`prd`**: the section in `coherence.md` becomes a pointer to the list. Each open question comes with a recommended answer, one at a time where one answer changes the next
+- **`prd`**: asks the list where it asks the five lines today. Each open question comes with a recommended answer, one at a time where one answer changes the next
 - **`review`**: grades by the list as it does by the section today. An unanswered question that somebody would meet blocks; the others are warnings
 - **`task`**: where the work has a half behind the screen, the draft offers a pair, screen and server. The server's task holds:
 
@@ -70,9 +77,7 @@ It is filed after the spec is settled and the screen is done, unless the setting
 
 ## How it is proved
 
-The list was written from the messages that were read. Testing it on those would prove nothing.
-
-1. Collect questions **not read so far**, at least ten, with the spec as it stood **before** each was asked
+1. Take questions that had no part in writing the list, at least ten, each with the spec as it stood **before** it came up
 2. Give an agent that spec with the present five lines, and another the same spec with the new list. Neither sees the questions
 3. Count: questions found in advance, and questions raised that nobody needed
 
@@ -81,4 +86,4 @@ The list was written from the messages that were read. Testing it on those would
 | Found in advance | At least 7 of 10, and more than the present five lines find |
 | Not needed | No more than one for each one found |
 
-Below that the list is rewritten once and tried on further questions, or dropped. The questions and the specs of a real team stay out of this repository; the record holds the counts and an invented example.
+Below that the list is rewritten once and tried on further questions, or dropped. The record holds the counts and an invented example, not the questions and specs that were used.

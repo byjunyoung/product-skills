@@ -45,7 +45,7 @@ The halves start from different things, which is why each has its own document:
 
 ## The server's half
 
-**1. The rules first.** Each rule of the spec becomes a row. What the spec leaves open is asked by the list in `_common/server.md`, with a recommended answer, before any code. Two or three real cases are walked through with the person: a rule can be built exactly as written and still be the wrong rule.
+**1. The rules first.** Each rule of the spec becomes a row. What the spec leaves open is asked by *What engineering will ask* in `skills/prd/coherence.md`, with a recommended answer, before any code. Three more belong to this half: is it refused or only not offered on the screen, what if half of it works, and what exactly is searched. Two or three real cases are walked through with the person: a rule can be built exactly as written and still be the wrong rule.
 
 | Rule | Held where | The test that fails without it |
 |---|---|---|
@@ -137,7 +137,7 @@ A step that fails stops the rest. Before a step that can lose data a copy is mad
 | `skills/code/SKILL.md` | Which halves, the preview, the pull request, going out. The steps of each half move into the two documents beside it |
 | `skills/code/screen.md` | The present steps, as they are |
 | `skills/code/server.md` | New: the server's half, where it is tried |
-| `_common/server.md` | The list of questions, from the other design. This one waits for it |
+| `skills/prd/coherence.md` | The list of questions, from the other design. This one waits for it |
 | `_common/from-design.md` | A request with no design, because nothing on the screen changes |
 | `_common/verification.md` | A page that talks to a server on this computer may save |
 | `_common/defaults.yaml` | One setting, `code.release`. `null` works it out as above, `true` offers it, `false` never does |

@@ -20,7 +20,7 @@ Say it in the first message, with where it came from: `Mode: physical, from the 
 
 | File | Written by | Holds |
 |---|---|---|
-| `sketch.md`, `sketch.html` | `sketch` | What was said and what is assumed, the directions, the chosen one, the role of each control |
+| `sketch.md`, `sketch.html` | `sketch` | What was said and what is assumed, the rough ideas, the chosen one, the role of each control |
 | `form.md` | `design` | Sizes, parts inside, the model, finish |
 | `interaction.md` | `design` | What happens and how the device answers |
 | `log.md` | whoever tries something | A line per try: date │ question │ expected │ found │ what it changes |

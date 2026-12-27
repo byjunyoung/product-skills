@@ -1,40 +1,43 @@
 # Sketch a body
 
-For `physical` and `both`. Takes the place of *Today's screen*, *The shape* and *Drawing in text*. The questions, one at a time, and what a recommendation rests on stay. Load the criteria with `--physical` as well. **Unlike a screen's, this sketch is written down**, on a go, since weeks may lie before the next step.
+For `physical` and `both`. Takes the place of *Today's screen*, *The shape* and *Drawing in text*. What a recommendation rests on stays. Load the criteria with `--physical` as well. **Unlike a screen's, this sketch is written down**, on a go, since weeks may lie before the next step.
 
-Settles two things: the direction of the form, and the role of each control. Not here: exact sizes, the inside, how strong a light or how long a sound, material. Those are `/product:design`.
+**A sketch is for having ideas, not for measuring one.** Many, rough, quickly, and each a different thought. Settles the idea and the role of each control. Not here: sizes, front-side-top drawings, sections, parts, how strong a light, material. Those are `/product:design`.
 
-## 1. What fixes it
+## 1. Before drawing
 
-- Two lists: said, assumed
-- Where it stands or is carried, whose hand, seen and reached from where
-- **A rough sum before any picture**: the thickest and the longest things that must go inside, with walls and gaps, each `estimated` or with its sheet. What does not fit the wanted size is said now, by how much, with what could give
-- Two to four real products near it, with sizes and links, and what is taken from each. One line each. With no web to look at: say so, and ask for one they know
+- Two lists: said, assumed. **At most one question**, and only when its answer would change every sketch. The rest is assumed and said
+- **What cannot be**, in a line, before any picture: the one thing inside that is larger than what was wished, by how much, and what could give. A sum of all parts waits for the form
+- What people use for this today, and a few real things near it, for ideas. One line each, with links
 
-## 2. The controls
+## 2. Many rough ideas
 
-**Each control has one role**, taken from a device people know, which is named. For each: what it does, what shows that before it is touched, what happens when it is pressed by mistake. A second role is a control more: ask whether it can go to the app, or go. What the person asked for stands above this rule; say what somebody would run into.
+**Five to eight on one page**, `sketch.html`, each drawn as a hand would: a three-quarter view with loose lines, the light or the movement in one colour, and **the place it lives in around it**, a desk, a wall, a hand, a cup. Under it a name and one line on what a person does with it. No sizes and no numbered parts.
 
-## 3. Two to four directions
+**They differ in the thought**: where it lives, what the hand does, what tells, what it borrows from a thing people know. Two that are the same box with another edge are one idea. At least one keeps to the words of the request, and at least one questions them, and says which word.
 
-They differ in the idea, not in the corner radius: how it stands, how it is held, where the control sits. Each has a name of one or two words, what it is good at, what it gives up.
+[`rough.py`](../../_common/scripts/lib/rough.py) draws such lines; its head says how. Look at the page before showing it: does each read without its caption, does nothing cover what matters, is nothing cut off.
 
-**Drawn as plain grey outlines on one page**, `sketch.html`: front, side and top of each, all at **one scale**, a hand or a thing everybody knows beside them at that scale, the controls marked. Lines and flat greys only. Look at the page once before showing it: nothing cut off, no words over lines, the same size in every view.
+Say which one or two you would go on with and why. The person picks, mixes, or sends them back. A wish about colour or material is kept for later, in no picture.
 
-Recommend one. The person chooses, mixes, or sends them back.
+## 3. Closer to the chosen one
+
+The one or two that were picked, larger, two or three sketches each: at rest, at the moment that matters, in use with the hand. Still rough. Here **each control gets one role**, taken from a device people know, which is named: what it does, what shows that before it is touched, what happens when it is pressed by mistake. A second role is a control more: ask whether it can go to the app, or go. What the person asked for stands above this rule; say what somebody would run into.
+
+They go on the same page, above the first ones, which stay.
 
 ## 4. Write
 
-After the choice, show `sketch.md` whole and ask for a go.
+Show `sketch.md` whole and ask for a go.
 
 ```
 # {device}: sketch
 Mode · date
 ## Said          ## Assumed
-## The sum       part │ size │ label
-## References    product │ size │ what is taken │ link
+## Limits        what was given and what may give: sizes, power, place
+## Ideas         name │ the thought │ good at │ gives up │ chosen, or why not
 ## Controls      control │ role │ known from │ shown by │ pressed by mistake
-## Directions    name │ idea │ good at │ gives up │ chosen, or why not
+## References    product │ what is taken │ link
 ## For later     wishes about material and colour, in the person's words
 ## Unknown       what could stop this, the largest first
 ## Next          the skill that takes the largest unknown: /product:prototype

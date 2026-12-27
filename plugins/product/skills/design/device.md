@@ -12,9 +12,9 @@ Read `sketch.md` and `log.md` first: the chosen direction and what a try showed.
 | Part | Kind | Size, mm | Label and link | Where it sits |        Kind: board, sensor, light, sound, power, control, other
 ```
 
-2. **The sum again**, now with these: along each side, with walls, gaps, cables and the way in to put it together. **It does not fit: stop, before any 3D**, and say by how much and what could give
+2. **The first sizes.** A sketch has none. Take them from the parts, the hand and *Limits* in `sketch.md`. **The sum**: along each side, with walls, gaps, cables and the way in to put it together. **It does not fit: stop, before any 3D**, and say by how much and what could give
 3. **Every visible element has its reason**, or goes
-4. **The whole product in 3D**, by [`model.md`](model.md), in one grey. Parts that are guessed are marked as guesses
+4. **Drawn to scale for the first time**: front, side and top at one scale, a hand or a thing everybody knows beside them. What the sketch promised and the sizes do not allow is said. On a yes, **the whole product in 3D**, by [`model.md`](model.md), in one grey. Parts that are guessed are marked as guesses
 5. **From where the person is**: seated, standing, across the room. A dial can hide the light under it
 
 `form.md`: sizes, Parts, the sum, visible elements and reasons, what changed from the sketch and why, the model's link and version.

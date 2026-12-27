@@ -83,7 +83,7 @@ records of past runs and older design documents are left as they were.
 | `research` | As now | Real products looked up, with their sizes; the device tried by people |
 | `prd` | As now | Where it is used and by whom, size, budget, what must not change; what was said and what is assumed, in two lists |
 | `task` | As now | A step of the build plan as a task, its answer as the done condition |
-| `sketch` | As `wireframe` now, writing nothing | Two to four forms as still pictures at one scale; the role of each control. **Leaves a file** |
+| `sketch` | As `wireframe` now, writing nothing | Five to eight rough ideas, drawn loosely where they live and without sizes, then the role of each control in the chosen one. **Leaves a file** |
 | `design` | As now, **and interaction** | The chosen form in 3D, interaction, then material and colour |
 | `prototype` | A page to press | The largest unknown, tried with nothing bought; in `both`, body and screen on one page |
 | `build` | As `code` now | Parts to buy, assembly, the program in the device, a log |
@@ -96,7 +96,7 @@ records of past runs and older design documents are left as they were.
 ```
 1  prd         what must hold        said and assumed are kept apart
 2  research    what exists           real products, with sizes; what to take from each
-3  sketch      which direction       two to four forms, the role of each control
+3  sketch      which direction       rough ideas, the role of each control
 4  prototype   the largest unknown   nothing bought; go on, change or stop
 5  design      form and interaction  the chosen form in 3D, and every part fits
                material and colour   only when the form is settled

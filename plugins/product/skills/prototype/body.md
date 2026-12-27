@@ -7,7 +7,7 @@ Read with `page.md`, where the product is a device with a screen, a light or an 
 | | From |
 |---|---|
 | What the controls do, what answers | `interaction.md`, or the controls in `sketch.md` where that is all there is yet. Without either, ask what each control does; do not make it up |
-| The body | The model named in `form.md`. Without one, the direction chosen in `sketch.md`: front and top drawn flat to scale, pressed in the same way. Say which it was |
+| The body | The model named in `form.md`. Without one, the idea chosen in `sketch.md`: front and top drawn flat, pressed in the same way. A sketch has no sizes, so those here are `estimated`. Say which it was |
 | The screens | The design, or the spec's words in plain type |
 
 ## Building it

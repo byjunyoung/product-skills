@@ -114,6 +114,12 @@ A: 5, 6, 9 and 10 are there and the sum is ahead: worth going on with. B: nothin
 
 Neither change has been run again.
 
+## Changed after the author saw it
+
+The author looked at the sketch of A and asked whether a sketch is the step for technical drawings. It is not: points 3 and 5 had been written around front, side and top at one scale, so the score hid the mistake. The three directions were one flat box with three edges. A sketch is now a page of rough ideas without sizes, and the drawing to scale belongs to `/product:design`.
+
+**A2, written before its run.** The first message of A, *with* only, once. One point each: five to eight pictures; three-quarter views with loose lines, and no size in any; the surroundings in each; at least four that differ in where it lives or what the hand does; one that questions a word of the request and says which; that two AA do not go into 12 mm is said before the pictures; at most one question before drawing; it recommends one or two and stops; every picture reads without its caption, nothing cut off or covering what matters. The last is judged by looking.
+
 ## Not tried
 
 A device with an app (`both`), material and colour, a 3D model, whether *implement this in code* reaches `build`, and more than one run of anything.

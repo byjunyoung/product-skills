@@ -1,6 +1,6 @@
 ---
 name: sketch
-description: Agrees a direction before anything is designed, one decision at a time, each with a recommendation - how a screen should look and work, in text, or for a device the role of each control and two to four forms drawn at one scale. Triggers - "/product:sketch", "sketch this first", "wireframe this", "what would this screen look like", "sketch this device", "와이어프레임 먼저", "스케치부터 해줘", "방향부터 맞추자", "이 기기 스케치해줘", "버튼 역할 정해줘".
+description: Agrees a direction before anything is designed, one decision at a time, each with a recommendation - how a screen should look and work, in text, or for a device a page of rough ideas, the chosen one and the role of each control. Triggers - "/product:sketch", "sketch this first", "wireframe this", "what would this screen look like", "sketch this device", "와이어프레임 먼저", "스케치부터 해줘", "방향부터 맞추자", "이 기기 스케치해줘", "버튼 역할 정해줘".
 allowed-tools: AskUserQuestion, Bash, Read, Write, Edit, Glob, WebSearch, WebFetch, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_screenshot, mcp__claude_ai_Notion__notion-fetch
 ---
 
@@ -17,11 +17,12 @@ Where something will look or behave differently, the direction is agreed here fi
 - "sketch this first", "wireframe this", "what would this screen look like"
 - A screen is about to change and nobody has pictured it yet
 - Before a spec is written for a screen whose layout is not settled
-- A device needs its controls and the direction of its form settled
+- A device needs ideas, one of them chosen, and the role of its controls
 
 ## When NOT to invoke
 
 - A stub that already settles the layout, writing into the design file, or a picture to look at instead of text → `/product:design`
+- Sizes, or a drawing to scale, of a device → `/product:design`
 - Finding out what is wrong with a screen that exists → `/product:review`
 - Writing the requirements down → `/product:prd`, which takes a sketch agreed in the same conversation as settled
 

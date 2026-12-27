@@ -49,8 +49,8 @@ They are named for the stages of the work, and each finds what the one before it
 ```mermaid
 flowchart LR
     research["research<br/>what people do,<br/>and why"] --> prd
-    prd["prd<br/>the spec"] --> wireframe["wireframe<br/>agree the direction<br/>in text"]
-    wireframe --> design["design<br/>the screens"]
+    prd["prd<br/>the spec"] --> sketch["sketch<br/>agree the direction<br/>in text"]
+    sketch --> design["design<br/>the screens"]
     prd --> review["review<br/>the spec and the design,<br/>together"]
     design --> review
     review -->|repairs| design
@@ -58,8 +58,8 @@ flowchart LR
     prd --> task
     research --> task
     review --> prototype["prototype<br/>a page you can press"]
-    review --> code["code<br/>a pull request"]
-    code --> qa["qa<br/>as designed,<br/>as accepted"]
+    review --> build["build<br/>a pull request"]
+    build --> qa["qa<br/>as designed,<br/>as accepted"]
     task --> qa
     qa -->|defects| task
     qa --> notes["whats-new<br/>what changed,<br/>with a GIF of each"]
@@ -70,11 +70,11 @@ flowchart LR
 | `/product:research` | Plans a user research study and carries it to its report: which of its methods fit the question (talking, watching, testing, counting, or reading what is there when you can meet nobody), the interview guide or the survey, and later your notes sorted into what was seen and what it means. Meeting people stays with you |
 | `/product:prd` | Writes the spec from whatever you have, offers an answer for every gap, and checks the result for contradictions and missing cases |
 | `/product:task` | Turns a request, a thread or a finding into a task, with its done conditions, and files it in your tracker if you have one |
-| `/product:wireframe` | Agrees how a screen should look and work, one question at a time, with rough pictures in text. Writes nothing |
+| `/product:sketch` | Agrees how a screen should look and work, one question at a time, with rough pictures in text. Writes nothing |
 | `/product:design` | Draws the screens and makes every change to them, on a Figma page or in an HTML file: missing screens, what leads where, colours on their tokens, repairs of what a review found |
 | `/product:review` | Reviews the spec and the design together, and changes neither: gaps and contradictions, rules, usability, what one has and the other lacks. Then lists the tasks that have to change with them |
 | `/product:prototype` | Turns a design into one page you can press and type into |
-| `/product:code` | Puts a design into your product's code, as a pull request (a proposed change). In a project of your own it also builds the server behind the screen, the part that keeps the data |
+| `/product:build` | Puts a design into your product's code, as a pull request (a proposed change). In a project of your own it also builds the server behind the screen, the part that keeps the data |
 | `/product:qa` | Checks a running build against its design and against the done conditions of its task, with a picture for every line |
 | `/product:whats-new` | A short release note: tells the people a release reaches what changed: where, for whom, what they have to do, and a GIF of the real screen for every change |
 | `/product:slides` | Makes a presentation from a document or numbers, on your own template: in Figma Slides, or as an HTML file that prints to PDF |
@@ -101,7 +101,7 @@ Nothing at hand yet? Paste a request, a thread or an email, and ask `/product:ta
 |---|---|---|
 | `design` | Draws on your Figma page | Draws in an HTML file in your folder, which opens on a double click |
 | `review` | Every rule and criterion | The same for an HTML file, except what only Figma has: component defaults, colour modes, the inside of a layout. Of pictures, usability only |
-| `prototype` `code` | Read the page | Read the HTML file, or pictures, whose sizes are estimates |
+| `prototype` `build` | Read the page | Read the HTML file, or pictures, whose sizes are estimates |
 | `qa` | Compares with the page, or an older version of it | Compares with the HTML file. Of pictures no number is taken |
 | `slides` | Figma Slides | An HTML file that prints to PDF |
 
@@ -177,9 +177,9 @@ The browser is the one to add first. The rest are worth it only if your work is 
 
 | If you use | Which skills | With it | Without it |
 |---|---|---|---|
-| **Figma** (the `figma` plugin, from Anthropic's own marketplace) | `design` `review` `prototype` `code` `qa` `slides` `wireframe` `prd` `task` | Designs are read and drawn in Figma. Drawing needs an edit seat | An HTML file in your folder, or pictures |
-| **GitHub** (the `gh` command, logged in) | `task` `code` `prototype` `review` `qa` `worklog` `whats-new` | Tasks become issues, and code becomes a pull request | Tasks stay files. You get the branch, and the text for the pull request |
-| **Notion** | `prd` `task` `review` `design` `wireframe` `qa` `worklog` `whats-new` | Specs, tasks and what's new are kept there | Files in your folder |
+| **Figma** (the `figma` plugin, from Anthropic's own marketplace) | `design` `review` `prototype` `build` `qa` `slides` `sketch` `prd` `task` | Designs are read and drawn in Figma. Drawing needs an edit seat | An HTML file in your folder, or pictures |
+| **GitHub** (the `gh` command, logged in) | `task` `build` `prototype` `review` `qa` `worklog` `whats-new` | Tasks become issues, and code becomes a pull request | Tasks stay files. You get the branch, and the text for the pull request |
+| **Notion** | `prd` `task` `review` `design` `sketch` `qa` `worklog` `whats-new` | Specs, tasks and what's new are kept there | Files in your folder |
 | **Slack** | `prd` `task` `qa` `worklog` `whats-new` | A thread is read from its link, and the log has the day's messages | You paste the thread. The log says chat was not read |
 | **Google Calendar** | `worklog` | The log has the day's meetings | The log says the calendar was not read |
 
@@ -229,11 +229,11 @@ claude plugin uninstall pm@byjunyoung
 |---|---|
 | `/pm:prd` | `/product:prd` |
 | `/pm:task` | `/product:task` |
-| `/fig:sketch` | `/product:wireframe` |
+| `/fig:sketch` | `/product:sketch` |
 | `/fig:prep` `/fig:draw` `/fig:arrows` `/fig:tokens` | `/product:design` |
 | `/fig:lint` | `/product:review`, which judges usability and reads the spec as well |
 | `/fig:proto` | `/product:prototype` |
-| `/fig:code` | `/product:code` |
+| `/fig:code` | `/product:build` |
 | `/fig:design-qa` `/pm:qa` | `/product:qa`, in one round |
 | `/fig:deck` | `/product:slides` |
 | `/pm:log` `/pm:log-review` | `/product:worklog` |

@@ -34,7 +34,7 @@ Both run where both have a baseline. A person who names one gets that one.
 
 - Reviewing the design itself → `/product:review`
 - Writing the done conditions → `/product:task publish --contract`
-- Changing the code → `/product:code`
+- Changing the code → `/product:build`
 
 ## Settings
 

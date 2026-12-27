@@ -1,10 +1,10 @@
 ---
-name: wireframe
-description: Agrees how a screen should look and work in the conversation before anything is drawn, one decision at a time, with a recommendation that says which written criterion it rests on, a rough text picture of each moment and what differs from today, writing nothing anywhere. Triggers - "/product:wireframe", "sketch this first", "wireframe this", "what would this screen look like", "와이어프레임 먼저", "스케치부터 해줘", "방향부터 맞추자".
+name: sketch
+description: Agrees how a screen should look and work in the conversation before anything is drawn, one decision at a time, with a recommendation that says which written criterion it rests on, a rough text picture of each moment and what differs from today, writing nothing anywhere. Triggers - "/product:sketch", "sketch this first", "wireframe this", "what would this screen look like", "와이어프레임 먼저", "스케치부터 해줘", "방향부터 맞추자".
 allowed-tools: AskUserQuestion, Bash, Read, Glob, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_screenshot, mcp__claude_ai_Notion__notion-fetch
 ---
 
-# product:wireframe — agree the direction before the file
+# product:sketch — agree the direction before the file
 
 Where a screen will look or behave differently, the direction is agreed here first, in text. **Nothing is written**: not to the design file, not to disk, not to a page.
 

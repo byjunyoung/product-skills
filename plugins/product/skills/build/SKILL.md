@@ -1,10 +1,10 @@
 ---
-name: code
-description: Puts a design or a spec entry into the product's own code as a branch and a pull request that follow that code's conventions, the screen and, where the server is yours, the part behind it, checked in a browser before anybody is asked to merge. Triggers - "/product:code", "implement this screen", "apply this design to the code", "open a pull request for this design", "build this feature with its server", "시안 코드에 반영해줘", "시안대로 구현해줘", "디자인 코드로 옮겨줘", "서버까지 만들어줘".
+name: build
+description: Puts a design or a spec entry into the product's own code as a branch and a pull request that follow that code's conventions, the screen and, where the server is yours, the part behind it, checked in a browser before anybody is asked to merge. Triggers - "/product:build", "implement this screen", "apply this design to the code", "open a pull request for this design", "build this feature with its server", "시안 코드에 반영해줘", "시안대로 구현해줘", "디자인 코드로 옮겨줘", "서버까지 만들어줘".
 allowed-tools: AskUserQuestion, Bash, Read, Write, Edit, Glob, Grep, Skill, mcp__plugin_figma_figma__get_design_context, mcp__plugin_figma_figma__get_screenshot, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_variable_defs, mcp__plugin_figma_figma__create_session, mcp__plugin_figma_figma__use_figma, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__browser_batch, mcp__claude-in-chrome__javascript_tool, mcp__claude-in-chrome__read_console_messages
 ---
 
-# product:code — a design in the product's own code
+# product:build — a design in the product's own code
 
 **Part of a plugin.** The scripts this skill runs ship beside it under `${CLAUDE_PLUGIN_ROOT}`. If that path does not resolve, this file was installed on its own: stop and say the whole plugin is needed, rather than improvising what the scripts do.
 

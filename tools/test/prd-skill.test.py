@@ -35,7 +35,7 @@ k.check("the lookup names the settings, the files and the ways to choose",
         all(x in lookup for x in ("qa.baseline.prd", "prd.target", "prd.markdown.dir", "`product`", "index.md", "ask which")))
 review = Skill("review")
 k.check("review may open a spec in Notion", "mcp__claude_ai_Notion__notion-fetch" in review.tools())
-for other in ("wireframe", "design"):
+for other in ("sketch", "design"):
     k.check(f"{other} looks a spec up as review does, and names who writes one",
             "section 2" in Skill(other).all and "/product:prd" in Skill(other).all)
 k.check("a spec of one feature needs no more domains than it has", "one feature" in k.text)

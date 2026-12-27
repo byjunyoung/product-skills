@@ -22,8 +22,8 @@ One HTML file that opens on a double click. It is close to the design in looks, 
 
 ## When NOT to invoke
 
-- Putting a design into the product's own code → `/product:code`
-- Changing the design itself → `/product:design`; agreeing on a direction → `/product:wireframe`
+- Putting a design into the product's own code → `/product:build`
+- Changing the design itself → `/product:design`; agreeing on a direction → `/product:sketch`
 - Comparing what is on a server with its design → `/product:qa`
 
 ## Settings

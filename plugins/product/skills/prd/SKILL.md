@@ -25,7 +25,7 @@ The material is turned into a **recommended answer** for every gap. The person t
 
 ## When NOT to invoke
 
-- Agreeing how a screen looks or works, before anything is settled → `/product:wireframe`
+- Agreeing how a screen looks or works, before anything is settled → `/product:sketch`
 - Drawing what the spec describes → `/product:design`
 - Finding out what is wrong with a spec that is there, or whether its design and its tasks still follow it → `/product:review`
 - Writing down or filing a task → `/product:task`

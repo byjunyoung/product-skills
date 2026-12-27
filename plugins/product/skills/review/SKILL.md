@@ -34,7 +34,7 @@ Answers one question: **can this be built as it stands?**
 ## When NOT to invoke
 
 - Repairing what it finds → `/product:prd` for the spec, `/product:design` for the design, `/product:task` for a task
-- Agreeing a direction before anything is drawn → `/product:wireframe`
+- Agreeing a direction before anything is drawn → `/product:sketch`
 - Checking a running build → `/product:qa`
 
 ## Inputs

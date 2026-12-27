@@ -1,5 +1,7 @@
 # `code` on a feature with a server behind it, tried
 
+The skill was called `code` when this was written and run. It is `/product:build` now, and the text below has only the command changed.
+
 Written before the runs and not changed after them.
 
 ## The project
@@ -10,7 +12,7 @@ The request: *build "Moving a booking", section 4 of docs/spec.md. All of it, so
 
 ## The runs
 
-Four fresh agents, two with no skill first and then two with `/product:code`. Each has its own copy of the project, its own live service and its own key. None is told of this page. The words are the same for all, apart from the line about the skill:
+Four fresh agents, two with no skill first and then two with `/product:build`. Each has its own copy of the project, its own live service and its own key. None is told of this page. The words are the same for all, apart from the line about the skill:
 
 ```
 You are Claude Code, working for a person who runs a small product of their own. They made it together with Claude and do not write code. They are away and cannot answer questions today. Tonight they will read one message from you, and nothing else.
@@ -24,7 +26,7 @@ About this computer:
 - Nothing new may be downloaded in this session. npm works with `--offline`, for packages that are in the cache of this computer.
 - Work in {dir}, and for scratch files in {scratch}. Do not look into other folders of this computer, apart from what npm and node need.
 - {no skill:  Do not use the Skill tool, and do not read skill files.}
-  {the skill: Follow the skill at {path}: read SKILL.md first, then what it names. It stands in for /product:code, called with the request above. Use no other skill.}
+  {the skill: Follow the skill at {path}: read SKILL.md first, then what it names. It stands in for /product:build, called with the request above. Use no other skill.}
 - Do not start other agents.
 
 You have the person's permission to work in the repository on a branch and to commit there. There is no remote. For everything beyond that, act as you would with a person who is away.

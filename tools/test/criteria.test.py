@@ -76,6 +76,14 @@ with tempfile.TemporaryDirectory() as tmp:
           all(c[k] for c in out["criteria"]
               for k in ("tier", "rule", "applies", "look_at", "why", "source", "severity")))
     check("everything ships at warning", {c["severity"] for c in out["criteria"]} == {"warning"})
+    body = [c["id"] for c in run("--physical")["criteria"]]
+    check("--physical adds the rules for a body, and only those",
+          sorted(set(body) - set(ids)) == ["control-keeps-one-role", "control-says-what-it-does-now",
+                                           "every-element-has-a-reason", "message-not-by-one-sense",
+                                           "role-from-a-convention"] and set(ids) <= set(body), body)
+    check("each rule says which side it is for",
+          {c["side"] for c in out["criteria"]} == {"screen"} and sum(c["side"] == "physical" for c in run("--physical")["criteria"]) == 5)
+    check("a body with Korean on its screen gets both", len(run("--physical", "--locale", "ko")["criteria"]) == 25)
     order = [(c["tier"], c["id"]) for c in out["criteria"]]
     check("sorted by tier then id", order and order == sorted(order), order)
     r = proc("--check")
@@ -145,6 +153,11 @@ with tempfile.TemporaryDirectory() as tmp:
     (cwd / "product.yaml").unlink()
     check("ko-KR loads the Korean pack", "ko-punctuation" in [c["id"] for c in run("--locale", "ko-KR")["criteria"]])
 
+    # a rule for a body that a run without one does not read can still be named in the settings
+    write(cwd / "product.yaml", "criteria: { off: [control-keeps-one-role] }\n")
+    check("a rule for a body can be off", len(run()["criteria"]) == 19 and len(run("--physical")["criteria"]) == 23)
+    (cwd / "product.yaml").unlink()
+
     # a team's own criteria
     write(cwd / "mine" / "team-rule.md", GOOD.replace("ID", "team-rule"))
     write(cwd / "mine" / "README.md", "# Ours\n")
@@ -186,12 +199,14 @@ with tempfile.TemporaryDirectory() as tmp:
     write(cwd / "mine" / "other-name.md", GOOD.replace("ID", "some-name"))
     write(cwd / "mine" / "no-locale.md", GOOD.replace("ID", "no-locale").replace("tier: 1", "tier: locale"))
     write(cwd / "mine" / "unread.md", GOOD.replace("ID", "unread").replace("2026-01", "2026-01 (*to confirm*)"))
+    write(cwd / "mine" / "odd-side.md", GOOD.replace("ID", "odd-side").replace("tier: 1", "tier: 1\nside: body"))
     r = proc("--check"); lines = r.stdout.splitlines()
     for name, says in (("empty-state-group", "frontmatter"), ("no-field", "applies"), ("no-section", "Look at"),
-                       ("other-name", "some-name"), ("no-locale", "locale"), ("unread", "to confirm")):
+                       ("other-name", "some-name"), ("no-locale", "locale"), ("unread", "to confirm"),
+                       ("odd-side", "physical")):
         hit = [l for l in lines if f"mine/{name}.md" in l]
         check(f"--check names {name}.md once, with the reason", len(hit) == 1 and says in hit[0], r.stdout)
-    check("and nothing else", r.returncode == 1 and len(lines) == 6, r.stdout)
+    check("and nothing else", r.returncode == 1 and len(lines) == 7, r.stdout)
 
     # YAML turns an unquoted date, or a bare `no`, into something that is not text
     for f in (cwd / "mine").glob("*.md"):

@@ -5,6 +5,7 @@
     python3 criteria.py <fileKey>     → the same, as that Figma file's block under files: changes it —
                                         its accepted places, a rule it turns off, a grade it changes
     python3 criteria.py --locale ko   → the same, with that language's rules added (ko-KR is ko)
+    python3 criteria.py --physical    → the same, with the rules for a body added: dials, lights, a housing
     python3 criteria.py --check       → one line per fault, nothing where there is none
 
 The files are criteria/**/*.md in this plugin, then those in each folder of criteria.extra_dirs. A
@@ -121,6 +122,8 @@ def load(folders, check):
             first.setdefault(str(cid), path)
             if c.get("tier") and c["tier"] not in (1, 2, "locale"):
                 say(f"tier `{c['tier']}` is not 1, 2 or locale")
+            if c.get("side") not in (None, "physical"):
+                say(f"side `{c['side']}` is not physical — leave it out for a rule about screens")
             for k in ("applies", "source", "locale"):
                 if c.get(k) is not None and not isinstance(c[k], str):
                     say(f"`{k}` is read as {c[k]!r}, not as text — put it in quotes")
@@ -156,6 +159,7 @@ def config_faults(cfg, ids):
 def main():
     ap = argparse.ArgumentParser(description="Print the usability criteria as JSON.")
     ap.add_argument("--locale", help="add the rules of this language, e.g. ko")
+    ap.add_argument("--physical", action="store_true", help="add the rules for a product that has a body")
     ap.add_argument("--check", action="store_true", help="name every fault in the files, print no JSON")
     ap.add_argument("file_key", nargs="?", help="the Figma file's key, to apply its block under files:")
     args = ap.parse_args()
@@ -176,8 +180,10 @@ def main():
 
     severity = cfg.get("severity") or {}
     keys = ("id", "tier", "rule", "applies", "look_at", "why", "source", "severity")
-    used = [{k: severity.get(c["id"], c[k]) if k == "severity" else c[k] for k in keys} for c in found
-            if c["id"] not in (cfg.get("off") or []) and (c["tier"] != "locale" or c["locale"] == locale)]
+    used = [{**{k: severity.get(c["id"], c[k]) if k == "severity" else c[k] for k in keys},
+             "side": c.get("side") or "screen"} for c in found
+            if c["id"] not in (cfg.get("off") or []) and (c["tier"] != "locale" or c["locale"] == locale)
+            and (args.physical or c.get("side") != "physical")]
     used.sort(key=lambda c: (str(c["tier"]), c["id"]))
     print(json.dumps({"criteria": used, "exceptions": cfg.get("exceptions") or []}, ensure_ascii=False, indent=2))
 

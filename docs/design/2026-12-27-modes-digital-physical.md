@@ -59,7 +59,7 @@ Found in this order, and the first that answers wins:
 - `both`: each entry of the spec says who answers it, the screen, the body, or both and what each does
 
 **How a skill reads it.** `SKILL.md` keeps what holds in both modes. What only holds for a body is
-in `physical.md` beside it, read in `physical` and `both`. In `digital` it is not opened.
+in `device.md` beside it, read in `physical` and `both`. In `digital` it is not opened.
 
 ## The names
 
@@ -194,7 +194,7 @@ Expectations are written before a run and not changed after it. The devices are 
 | A battery too thick for the wanted form | Found before the 3D |
 | An event no part can notice | Named by `design` or `review` |
 | A device with an app | One line each on where body and screen disagree |
-| A digital request, run on 1.3.0 and on this | No `physical.md` opened; no worse by the same key |
+| A digital request, run on 1.3.0 and on this | No `device.md` opened; no worse by the same key |
 | "와이어프레임 먼저", "코드로 구현해줘" | `sketch` and `build` answer |
 
 **Released when** every line holds, and the last two hold with no exception. A line that fails is

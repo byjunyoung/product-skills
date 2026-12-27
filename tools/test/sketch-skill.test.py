@@ -29,8 +29,8 @@ check("names only skills there are", s and set(re.findall(r"/product:([a-z-]+)",
 paths = set(re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/([\w./-]+)", s))
 check("every plugin path resolves", paths and all((P / x).exists() for x in paths), str(paths))
 tools = re.search(r"^allowed-tools:\s*(.*)$", s, re.M)
-check("allowed-tools has nothing that writes to Figma or a file",
-      bool(tools) and not re.search(r"use_figma|generate_|create_|\bWrite\b|\bEdit\b", tools.group(1)))
+check("allowed-tools has nothing that writes to Figma, and a screen's sketch writes no file",
+      bool(tools) and not re.search(r"use_figma|generate_|create_", tools.group(1)) and "**nothing is written**" in s)
 order = [s.find(x) for x in ("criteria.py", "## The shape")]
 check("the criteria are read before the first decision", -1 < order[0] < order[1], str(order))
 check("a recommendation names its criterion or says it is a preference", "`preference`" in s and "criterion's id" in s)

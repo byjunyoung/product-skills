@@ -15,7 +15,7 @@ For `physical` and `both`. The page of `page.md` is one way to try something, an
 | Does the body agree with its app | The body and the screen on one page: `body.md` |
 
 4. **Before the try, written down and shown**: how it is done, step by step, by one person with what is at home; how many times or days; *yes looks like*, *no looks like*, *stops or changes the project*, each something that can be counted
-5. **Make what it needs**: the sheet, the page, the form to tick. On a go. Open it once and look
-6. **After it**, the line in `log.md`, *expected* copied from what was written before. A no is put to the person with what could change. Nobody has tried it yet: say so, and stop there
+5. **Make what it needs**: the sheet, the page, the form to tick. On a go, which also covers the line in `log.md` with *question* and *expected* filled in and *found* as `not tried yet`: the next conversation has only the files. Open it once and look
+6. **After it**, *found* and *what it changes* in that line; *expected* stays as it was. A no is put to the person with what could change. Nobody has tried it yet: say so, and stop there
 
 **End** with what the try is to answer, what to do first, and what comes after a yes: `/product:design`.

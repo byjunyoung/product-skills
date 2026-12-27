@@ -1,6 +1,6 @@
 # One set of skills, two modes: digital and physical
 
-Status: draft, waiting for the author's yes. Nothing in it is built.
+Status: agreed by the author on 2026-12-27. Steps 1 to 3 are built and tried (`skills/sketch/proof/`); it stops at step 4, for the author to look.
 
 Lines marked **(decided)** are the author's own choices from the 2026-12-27 conversation. Lines
 marked **(call)** were made by the drafting agent, and are listed again at the end.

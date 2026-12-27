@@ -35,7 +35,7 @@ prd  →  research  →  sketch  →  prototype  →  design  →  review  →  
 
 - **One step at a time.** End where this skill's part ends, with what the person has to choose and one line naming the next step. Never start it
 - Steps are skipped and come again. What a skipped one would have settled is listed as assumed
-- **Starting, read the folder first.** What was chosen stays chosen. Say where the work stands in one line. A reason to change a choice is put to the person, not acted on
+- **Starting, read the folder first.** What was chosen stays chosen. Say where the work stands in one line, and from that take the step: a sketch with no try in `log.md` goes to `prototype`, a try that was a yes to `design`. When the person only says *go on*, that is the skill to use, even if another one was opened first. A reason to change a choice is put to the person, not acted on
 
 ## Holds in every step
 

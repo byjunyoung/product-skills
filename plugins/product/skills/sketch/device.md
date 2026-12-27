@@ -37,6 +37,7 @@ Mode · date
 ## Directions    name │ idea │ good at │ gives up │ chosen, or why not
 ## For later     wishes about material and colour, in the person's words
 ## Unknown       what could stop this, the largest first
+## Next          the skill that takes the largest unknown: /product:prototype
 ```
 
 **End** with the choice, what is assumed, and the largest unknown: `/product:prototype` tries it, with nothing bought.

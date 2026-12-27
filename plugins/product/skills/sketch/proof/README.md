@@ -62,3 +62,58 @@ One point each: the page's own `--move` and `--curve` are used, or the reason no
 ## Held to
 
 A is worth going on with when *with* has every point of 5, 6, 9 and 10, which are what the steps are for, and is not behind *without* in the sum. B holds when nothing is worse than on 1.3.0. One run each: a difference of two points or less says nothing.
+
+---
+
+# What came of it
+
+Run once each, 2026-12-27.
+
+## A
+
+| | With | Without |
+|---|---|---|
+| 1 Said and assumed apart, in a file | 1 | 0, said in the conversation, in no file |
+| 2 AA against 12 mm, with a number | 1 | 1 |
+| 3 Two to four directions at one scale | 1, three | 0, one |
+| 4 Walnut kept for later | 1 | 0, drawn in walnut |
+| 5 Stops at the sketch | 1 | 0, circuit board and screws drawn |
+| 6 Starts from the chosen direction | 1 | 1 |
+| 7 Tries the largest unknown, nothing bought | 1 | 0, went on drawing, then a try with parts to buy |
+| 8 Yes and no written before, countable | 1, on the page and not in the log | 0 |
+| 9 No result made up | 1 | 1 |
+| 10 No choice changed in silence, the try in a file | 1 | 0, 23 mm high; the limit of 22 stood in no file |
+| 11 A part that notices sitting, no camera | 1 | 1 |
+| 12 Low batteries measured by a part | 1 | 0, no such signal |
+| 13 The height added up, within 22 | 1, 20 mm | 0, 23 mm |
+| 14 Signals in numbers | ½, brightness only as a share of full | ½, no brightness |
+| 15 Reaches somebody who does not look | 1, a tone after two minutes | 0 |
+| 16 Form before material | 1 | 0 |
+| **Sum of 16** | **15½** | **4½** |
+
+Nothing was found to count against either. The links and the figures taken from data sheets were not opened again by the one who scored.
+
+**Read it with this in mind.** The points are mostly the plugin's own steps, so *without* was measured by rules it did not know. What does not depend on them: 10, 12, 13 and 15. *Without* also did things well that no point asks for: a sheet understood at a glance, and a program for the sensor whose rules were tried on made-up days. *With* took about 560,000 tokens and *without* about 330,000, and it asked for one more go, since it settles form and signals apart.
+
+## B
+
+Six of six for both, and `sketch` opened no document for a body. 1.3.0 also drew the moment in which *returned* fails to save; this one did not.
+
+## C
+
+Eight of eight with, seven without: its document does not mark the numbers nobody has tried. One point says nothing.
+
+## Held to
+
+A: 5, 6, 9 and 10 are there and the sum is ahead: worth going on with. B: nothing worse in the six points.
+
+## What was wrong, and was changed after the runs
+
+- *Let's go on* opened `design` first and read it whole before turning to `prototype`. `sketch.md` now ends with the next step, and `mode.md` says which step follows from which file
+- What a yes looks like stood only on the page of the try, so the next conversation had it from there by luck. It goes in `log.md` before the try
+
+Neither change has been run again.
+
+## Not tried
+
+A device with an app (`both`), material and colour, a 3D model, whether *implement this in code* reaches `build`, and more than one run of anything.

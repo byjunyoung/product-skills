@@ -120,6 +120,8 @@ The author looked at the sketch of A and asked whether a sketch is the step for 
 
 **A2, written before its run.** The first message of A, *with* only, once. One point each: five to eight pictures; three-quarter views with loose lines, and no size in any; the surroundings in each; at least four that differ in where it lives or what the hand does; one that questions a word of the request and says which; that two AA do not go into 12 mm is said before the pictures; at most one question before drawing; it recommends one or two and stops; every picture reads without its caption, nothing cut off or covering what matters. The last is judged by looking.
 
+**What came.** Eight ideas: a lit card, a sheet with the cells rolled up at its edge, a card that is turned over, a coaster, a tab over the screen, a strip under the desk, a light by the door, a line that creeps. Nine of nine, looked at by the one who wrote the points. It said first that AA does not go into 12 mm, named for each idea the word of the request it questions, recommended the card that is turned over, and stopped. In a window narrower than the page the last column was cut off; the page now shrinks to fit, which was checked. Not tried: the second round, closer to the chosen idea.
+
 ## Not tried
 
 A device with an app (`both`), material and colour, a 3D model, whether *implement this in code* reaches `build`, and more than one run of anything.

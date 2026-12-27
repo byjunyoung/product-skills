@@ -121,7 +121,7 @@ class Sheet:
         w, rows = 80 + self.cols * W + (self.cols - 1) * GAP, -(-self.n // self.cols)
         h = 100 + rows * (H + 90) + 40
         page = (f'<!doctype html><meta charset="utf-8"><title>{html.escape(self.title)}</title><body style="margin:0;background:{PAPER}">'
-                f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="system-ui, sans-serif">'
+                f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="max-width:100%;height:auto" font-family="system-ui, sans-serif">'
                 f'<text x="40" y="56" font-size="26" fill="{INK}">{html.escape(self.title)}</text>{"".join(self.out)}'
                 f'<text x="40" y="{h - 24}" font-size="15" fill="#666">{html.escape(self.note)}</text></svg>')
         with open(path, "w", encoding="utf-8") as f:

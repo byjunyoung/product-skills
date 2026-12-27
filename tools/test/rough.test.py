@@ -36,6 +36,7 @@ c("words are escaped", "A &lt;lamp&gt;" in a and "a &amp; b" in a)
 c("two columns and two rows", w == 870 and h == 880)
 xy = [(float(x), float(y)) for p in re.findall(r' d="M([^"]*?)Z?"', a) for x, y in (q.split() for q in p.split("L"))]
 c("everything is on the page", xy and all(0 <= x <= w and 0 <= y <= h for x, y in xy))
+c("a narrow window shows all of it", "max-width:100%" in a)
 c("it says that nothing has a size", "Nothing here has a size yet." in a)
-print("\n".join("FAILED " + x for x in bad) or "rough sketches: 5 checks pass")
+print("\n".join("FAILED " + x for x in bad) or "rough sketches: 6 checks pass")
 sys.exit(bool(bad))

@@ -322,6 +322,14 @@ case("a table row from an old command to its new one passes",
      lambda r: [write(r, f, "\n| `/fig:old-name`, `/pm:old` | `/product:prd` |\n", append=True) for f in ("README.md", "README.ko.md")],
      0)
 
+case("so does a row from a command of a plugin that is still here",
+     lambda r: [write(r, f, "\n| `/product:old-name` | `/product:prd`, since then |\n", append=True) for f in ("README.md", "README.ko.md")],
+     0)
+
+case("a row that describes a command that is not there is reported",
+     lambda r: [write(r, f, "\n| `/product:old-name` | What it does |\n", append=True) for f in ("README.md", "README.ko.md")],
+     1, "/product:old-name does not exist")
+
 case("a plugin.json that does not parse is reported, and the run finishes",
      lambda r: write(r, "plugins/product/.claude-plugin/plugin.json", "{not json"),
      1, "[product] plugin.json failed to parse")

@@ -402,6 +402,10 @@ def check_references(plugins: dict[str, set[str]], skill_ref, rename_from) -> No
     # The first cell of a table from old commands to new ones, when it holds nothing else
     old = f"`/(?:{'|'.join(REMOVED_PLUGINS)}):[a-z-]+`"
     old_cell = re.compile(rf"^\| *{old}(?:,? *{old})* *\|", re.M)
+    # The same for a plugin that is still here, where the next cell is the command it became. A row that
+    # describes a skill has words there, so a misspelled one is still reported
+    here = f"`/(?:{'|'.join(map(re.escape, sorted(plugins)))}):[a-z-]+`"
+    renamed_cell = re.compile(rf"^\| *{here} *\|(?= *{here})", re.M)
     targets = []                                   # (file, tag)
     for p in sorted(plugins):
         root = REPO / "plugins" / p
@@ -419,7 +423,7 @@ def check_references(plugins: dict[str, set[str]], skill_ref, rename_from) -> No
         if not f.is_file():
             continue
         text = rename_from.sub("", f.read_text(errors="ignore"))
-        text = old_cell.sub("|", text)
+        text = renamed_cell.sub("|", old_cell.sub("|", text))
         for plug, ref in sorted(set(skill_ref.findall(text))):
             if ref not in plugins.get(plug, set()):
                 fails.append(f"[{tag}] {f.relative_to(REPO)} → /{plug}:{ref} does not exist")

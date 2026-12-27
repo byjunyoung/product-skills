@@ -80,6 +80,11 @@
 ##   the folder your studies are kept in. null: asked once
 #   dir: "~/Documents/studies"
 
+## --- Physical -------------------------------------------------------------------
+# physical:
+##   the folder your devices are kept in, one folder each. null: asked once
+#   dir: "~/Documents/devices"
+
 ## --- Tasks ----------------------------------------------------------------------
 # task:
 #   mirror:

@@ -1,7 +1,7 @@
 ---
 name: research
-description: Takes a user research study from the decision it serves to its report - chooses the methods from a written pool, writes the interview guide, observation sheet or survey, sorts the notes you bring back into what was seen and what it means, and builds a report. Triggers - "/product:research", "plan user research", "which research method", "write an interview guide", "make sense of these notes", "리서치 설계해줘", "어떤 조사 방법이 맞아", "인터뷰 질문지 만들어줘", "설문 만들어줘", "인터뷰 정리해줘", "리서치 보고서".
-allowed-tools: AskUserQuestion, Read, Write, Edit, Bash, Glob, Grep
+description: Takes a user research study from the decision it serves to its report - chooses the methods from a written pool, writes the interview guide, observation sheet or survey, sorts your notes into what was seen and what it means, builds a report. For a device, looks up what exists. Triggers - "/product:research", "plan user research", "which research method", "write an interview guide", "make sense of these notes", "리서치 설계해줘", "어떤 조사 방법이 맞아", "인터뷰 질문지 만들어줘", "설문 만들어줘", "인터뷰 정리해줘", "비슷한 제품 찾아줘".
+allowed-tools: AskUserQuestion, Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
 ---
 
 # product:research — the question picks the method
@@ -9,6 +9,8 @@ allowed-tools: AskUserQuestion, Read, Write, Edit, Bash, Glob, Grep
 **A study usually goes wrong before it starts**: somebody has decided on a survey, and the question is one that a survey cannot answer. So nothing is prepared here until the decision, the questions and the method have been settled, in that order.
 
 **Part of a plugin.** The scripts and the methods this skill reads ship beside it under `${CLAUDE_PLUGIN_ROOT}`. If that path does not resolve, this file was installed on its own — stop and say the plugin itself is needed.
+
+**Mode.** Nothing in the request, the spec, the folder or `meta.mode` speaks of a body: a screen, go on. Otherwise read `${CLAUDE_PLUGIN_ROOT}/_common/mode.md` first, then [`device.md`](device.md). It adds what exists already and trying a body with people.
 
 ```
 1 decision → 2 questions → 3 method → 4 kit → (the field) → 5 records → 6 themes and reading → 7 report
@@ -29,6 +31,7 @@ allowed-tools: AskUserQuestion, Read, Write, Edit, Bash, Glob, Grep
 - Something is known to go wrong and nobody knows why
 - A guide, a sheet or a survey is needed, or notes have come back and nobody has read them together
 - A spec is about to rest on a guess about its users
+- A device is about to be sketched, and nobody has looked at what does its job already
 
 ## When NOT to invoke
 

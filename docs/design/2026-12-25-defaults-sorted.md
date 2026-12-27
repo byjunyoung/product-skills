@@ -14,6 +14,7 @@ Every setting of the two old plugins, `fig` and `pm`, and what became of it in `
 | `qa.baseline.prd.ref` | `null` | example | `null` | Author's decision, 2026-12-25: kept. A document's location, written per design file under `files.<fileKey>`; null uses the spec `prd` points to |
 | `meta.profile` | `"default"` | default | `"default"` | A person's name; the neutral word stays |
 | `meta.language` | `"auto"` | default | `"auto"` | One person's language; `auto` follows whoever is talking |
+| `meta.mode` | new | default | `"auto"` | A screen unless something speaks of a body; it says which |
 | `naming.frame` | `"{screen}-{state}"` | default | `"{screen}-{state}"` | The author's settings and the old default agree |
 | `naming.frame_pattern` | `"^.+-[^-\\s]+$"` | default | `"^.+-[^-\\s]+$"` | The author's settings and the old default agree |
 | `naming.section` | `"NN. {domain} - {feature}"` | default | `"NN. {domain} - {feature}"` | The author's settings and the old default agree |
@@ -260,6 +261,8 @@ Every setting of the two old plugins, `fig` and `pm`, and what became of it in `
 | `research.priority` | new | default | `[now, next, look into separately]` | Three groups that need no tracker |
 | `research.methods.off` | new | default | `[]` | The whole pool is open until a team switches a method off |
 | `research.methods.extra_dirs` | new | default | `[]` | A team's own methods sit in a folder it names |
+| `physical.dir` | new | example | `null` | Where a person keeps their devices is theirs to say |
+| `physical.maker` | new | default | `"auto"` | Takes the best that is there and says which |
 | `files` | `{}` | example | `null` | File keys, and under them document ids and node ids |
 | `pages.archive` | `null` | retired | — | Read only by the old `sync` skill, which is not carried over |
 | `pages.queue` | `null` | retired | — | Read only by the old `sync` skill, which is not carried over |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What the documents of /product:prototype and /product:code promise, checked where a machine can.
+"""What the documents of /product:prototype and /product:build promise, checked where a machine can.
 
     python3 tools/test/from-design.test.py
 """
@@ -7,13 +7,13 @@ import base64, re, subprocess, tempfile
 from pathlib import Path
 from skill_docs import P, Skill
 
-k, c = Skill("prototype"), Skill("code")
+k, c = Skill("prototype"), Skill("build")
 k.common(["page.md"])
 c.common([])
 shared = P / "_common/from-design.md"
 s, proto, repo = shared.read_text(encoding="utf-8") if shared.exists() else "", k.docs.get("page.md", ""), c.text
 rules = (P / "_common/verification.md").read_text(encoding="utf-8")
-k.check("each starts from the shared document and names the other", all("_common/from-design.md" in x.text for x in (k, c)) and "/product:code" in k.text and "/product:prototype" in c.text)
+k.check("each starts from the shared document and names the other", all("_common/from-design.md" in x.text for x in (k, c)) and "/product:build" in k.text and "/product:prototype" in c.text)
 for key in ("proto_output_dir", *(f"proto_publish.{x}" for x in k.block("tools.proto_publish"))):
     k.check(f"tools.{key} is named", f"tools.{key}" in k.all)
 k.check("a pull request comes after the go", -1 < repo.find("(go / changes)") < repo.find("gh pr create"))
@@ -53,7 +53,7 @@ k.check("the source is kept apart from the filled page", "source" in proto.split
 k.check("whose word counts about pictures", "figma-design-to-code" in proto)
 k.check("a state opened by address does not touch what was saved", "leaves what was saved" in proto)
 k.check("a design outside Figma is read too, and what a picture cannot give is said", "**An HTML design.**" in s and "**Pictures.**" in s and "**No design at all**" in s and "estimates" in s)
-for name in ("prototype", "code", "slides", "review", "design", "qa"):
+for name in ("prototype", "build", "slides", "review", "design", "qa"):
     k.check(f"{name} may open the Figma session its server asks for", any(t.endswith("create_session") for t in Skill(name).tools()))
 k.failures += c.failures
 k.done()

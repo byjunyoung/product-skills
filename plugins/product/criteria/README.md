@@ -10,6 +10,7 @@ These are opinions, and they are meant to be. Most of them began as a correction
 |---|---|---|
 | `tier1/` | The author's own decisions | Always |
 | `tier2/` | Well-known principles the author has no decision on yet | Always |
+| `physical/` | The author's decisions on the body of a device: its controls, its signals, its parts | Only when the product has a body |
 | `ko/` | Rules for one language, here Korean | Only when the screen's copy (its wording) is in that language |
 
 Every criterion here is a warning: it is reported, and it does not stop the work. A team can make one blocking, which does.
@@ -44,6 +45,7 @@ Without one, readers guess what the photo has to do with the article.
 |---|---|
 | `id` | The short name, the same as the file's name without `.md` |
 | `tier` | `1` for a decision of your own, `2` for a public principle, `locale` for a rule of one language. With `locale`, add a line such as `locale: ko` |
+| `side` | `physical` for a rule about a body. Left out for one about screens |
 | `applies` | When the rule is in play: a form, a table, an empty state (a list with nothing in it) |
 | `severity` | `warning` or `blocking` |
 | `source` | Whose decision it is and when, or the public principle and its link |

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""What the document of /product:wireframe promises, checked where a machine can.
+"""What the document of /product:sketch promises, checked where a machine can.
 
-    python3 tools/test/wireframe-skill.test.py
+    python3 tools/test/sketch-skill.test.py
 """
 import re, sys
 from pathlib import Path
 
 P = Path(__file__).resolve().parents[2] / "plugins" / "product"
-f = P / "skills" / "wireframe" / "SKILL.md"
+f = P / "skills" / "sketch" / "SKILL.md"
 s = f.read_text(encoding="utf-8") if f.exists() else ""
 failures = []
 
@@ -21,7 +21,7 @@ def check(label, cond, detail=""):
 check("SKILL.md is there, 200 lines or fewer", 0 < s.count("\n") <= 200, str(s.count("\n")))
 desc = re.search(r"^description:\s*(.*)$", s, re.M)
 check("the description is 500 characters or fewer and lists its triggers",
-      bool(desc) and len(desc.group(1)) <= 500 and 'Triggers - "/product:wireframe"' in desc.group(1))
+      bool(desc) and len(desc.group(1)) <= 500 and 'Triggers - "/product:sketch"' in desc.group(1))
 check("has both invoke sections", "## When to invoke" in s and "## When NOT to invoke" in s)
 check("no old plugin names", s and not re.search(r"/(fig|pm):|figma-conventions|pm-conventions|borrow-pm", s))
 skills = {p.parent.name for p in (P / "skills").glob("*/SKILL.md")}
@@ -29,8 +29,8 @@ check("names only skills there are", s and set(re.findall(r"/product:([a-z-]+)",
 paths = set(re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/([\w./-]+)", s))
 check("every plugin path resolves", paths and all((P / x).exists() for x in paths), str(paths))
 tools = re.search(r"^allowed-tools:\s*(.*)$", s, re.M)
-check("allowed-tools has nothing that writes to Figma or a file",
-      bool(tools) and not re.search(r"use_figma|generate_|create_|\bWrite\b|\bEdit\b", tools.group(1)))
+check("allowed-tools has nothing that writes to Figma, and a screen's sketch writes no file",
+      bool(tools) and not re.search(r"use_figma|generate_|create_", tools.group(1)) and "**nothing is written**" in s)
 order = [s.find(x) for x in ("criteria.py", "## The shape")]
 check("the criteria are read before the first decision", -1 < order[0] < order[1], str(order))
 check("a recommendation names its criterion or says it is a preference", "`preference`" in s and "criterion's id" in s)
@@ -48,4 +48,4 @@ check("no two skills share a trigger", not [t for t, w in said.items() if len(w)
 print()
 if failures:
     print(f"{len(failures)} failed — " + ", ".join(failures)); sys.exit(1)
-print("wireframe skill · PASS")
+print("sketch skill · PASS")

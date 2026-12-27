@@ -1,19 +1,22 @@
 ---
-name: code
-description: Puts a design or a spec entry into the product's own code as a branch and a pull request that follow that code's conventions, the screen and, where the server is yours, the part behind it, checked in a browser before anybody is asked to merge. Triggers - "/product:code", "implement this screen", "apply this design to the code", "open a pull request for this design", "build this feature with its server", "시안 코드에 반영해줘", "시안대로 구현해줘", "디자인 코드로 옮겨줘", "서버까지 만들어줘".
-allowed-tools: AskUserQuestion, Bash, Read, Write, Edit, Glob, Grep, Skill, mcp__plugin_figma_figma__get_design_context, mcp__plugin_figma_figma__get_screenshot, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_variable_defs, mcp__plugin_figma_figma__create_session, mcp__plugin_figma_figma__use_figma, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__browser_batch, mcp__claude-in-chrome__javascript_tool, mcp__claude-in-chrome__read_console_messages
+name: build
+description: Puts a design into the product's own code as a branch and a pull request, the screen and, where the server is yours, the part behind it, checked in a browser; or builds a device, from the parts to order to its program. Triggers - "/product:build", "implement this screen", "apply this design to the code", "open a pull request for this design", "build this feature with its server", "plan the parts for this device", "시안 코드에 반영해줘", "코드로 구현해줘", "서버까지 만들어줘", "부품 목록 뽑아줘", "조립 순서 써줘".
+allowed-tools: AskUserQuestion, Bash, Read, Write, Edit, Glob, Grep, Skill, WebSearch, WebFetch, mcp__plugin_figma_figma__get_design_context, mcp__plugin_figma_figma__get_screenshot, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_variable_defs, mcp__plugin_figma_figma__create_session, mcp__plugin_figma_figma__use_figma, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__browser_batch, mcp__claude-in-chrome__javascript_tool, mcp__claude-in-chrome__read_console_messages
 ---
 
-# product:code — a design in the product's own code
+# product:build — a design in the product's own code
 
 **Part of a plugin.** The scripts this skill runs ship beside it under `${CLAUDE_PLUGIN_ROOT}`. If that path does not resolve, this file was installed on its own: stop and say the whole plugin is needed, rather than improvising what the scripts do.
 
-**First read [`${CLAUDE_PLUGIN_ROOT}/_common/from-design.md`](../../_common/from-design.md)**: what counts as done, reading the design, and proving the result in a browser are the same here as for a prototype. This document is its third step.
+**Mode.** Nothing in the request, the spec, the folder or `meta.mode` speaks of a body: a screen, go on. Otherwise read `${CLAUDE_PLUGIN_ROOT}/_common/mode.md` first, then [`device.md`](device.md). It takes the place of what follows for the body.
+
+**For a screen, first read [`${CLAUDE_PLUGIN_ROOT}/_common/from-design.md`](../../_common/from-design.md)**: what counts as done, reading the design, and proving the result in a browser are the same here as for a prototype. This document is its third step.
 
 ## When to invoke
 
 - A design, or a change to one, has to go into the product's repository
 - A feature of the spec needs something kept or refused behind the screen, in a project of your own
+- A device has to be made to work: what to buy, how to put it together, its program
 
 ## When NOT to invoke
 

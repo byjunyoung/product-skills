@@ -4,7 +4,7 @@
 
 **한국어** · [English](README.md)
 
-디자이너와 기획자를 위한 플러그인 하나입니다. 코드 바깥의 일을 맡습니다. 무엇을 만들지 적고, 화면을 그리고, 둘을 함께 검수하고, 움직이게 만들고, 나온 결과를 확인합니다. Figma가 있으면 이어서 쓰고, 없어도 쓸 수 있습니다.
+디자이너와 기획자를 위한 플러그인 하나입니다. 코드 바깥의 일을 맡습니다. 무엇을 만들지 적고, 화면을 그리고, 둘을 함께 검수하고, 움직이게 만들고, 나온 결과를 확인합니다. 화면도, 기기도, 기기와 앱을 함께 쓰는 제품도 됩니다. Figma가 있으면 이어서 쓰고, 없어도 쓸 수 있습니다.
 
 기준이 뚜렷한 도구입니다. 디자이너 한 사람이 일하고 화면을 판단하는 방식이 기본값이라 설치하면 바로 돌아갑니다. 팀마다 다른 점은 짧은 설정 파일 하나에 적습니다.
 
@@ -17,7 +17,7 @@ claude plugin marketplace add byjunyoung/product-skills
 claude plugin install product@byjunyoung
 ```
 
-`fig`나 `pm`을 쓰고 있었다면 이 플러그인이 그 둘을 합친 것입니다: [fig와 pm에서 옮겨 오기](#fig와-pm에서-옮겨-오기).
+`fig`나 `pm`을 쓰고 있었다면 이 플러그인이 그 둘을 합친 것입니다: [fig와 pm에서 옮겨 오기](#fig와-pm에서-옮겨-오기). 2.0.0부터 이름이 바뀐 명령이 둘 있습니다. `wireframe`은 `sketch`로, `code`는 `build`로 바뀌었습니다.
 
 <details>
 <summary>아래에 나오는 말이 낯설다면</summary>
@@ -49,8 +49,8 @@ claude plugin install product@byjunyoung
 ```mermaid
 flowchart LR
     research["research<br/>사람들이 무엇을<br/>왜 하는지"] --> prd
-    prd["prd<br/>기획서"] --> wireframe["wireframe<br/>방향을 글로<br/>먼저 맞춤"]
-    wireframe --> design["design<br/>화면"]
+    prd["prd<br/>기획서"] --> sketch["sketch<br/>방향을 거칠게<br/>먼저 맞춤"]
+    sketch --> design["design<br/>화면"]
     prd --> review["review<br/>기획서와 디자인을<br/>함께 검수"]
     design --> review
     review -->|고칠 것| design
@@ -58,8 +58,8 @@ flowchart LR
     prd --> task
     research --> task
     review --> prototype["prototype<br/>눌러 보는 화면"]
-    review --> code["code<br/>풀 리퀘스트"]
-    code --> qa["qa<br/>시안대로인지,<br/>약속대로인지"]
+    review --> build["build<br/>풀 리퀘스트"]
+    build --> qa["qa<br/>시안대로인지,<br/>약속대로인지"]
     task --> qa
     qa -->|결함| task
     qa --> notes["whats-new<br/>바뀐 것마다<br/>GIF 하나"]
@@ -67,15 +67,15 @@ flowchart LR
 
 | 스킬 | 하는 일 |
 |---|---|
-| `/product:research` | 사용자 조사를 설계해 보고서까지 이어 갑니다. 질문에 맞는 방법을 고르고(인터뷰, 관찰, 사용성 테스트, 기록 세기, 아무도 못 만날 때는 있는 자료 읽기) 인터뷰 질문지나 설문을 만듭니다. 조사하고 온 메모를 주면 본 것과 해석을 나눠 정리합니다. 사람을 만나는 일은 직접 합니다 |
+| `/product:research` | 사용자 조사를 설계해 보고서까지 이어 갑니다. 질문에 맞는 방법을 고르고(인터뷰, 관찰, 사용성 테스트, 기록 세기, 아무도 못 만날 때는 있는 자료 읽기) 인터뷰 질문지나 설문을 만듭니다. 조사하고 온 메모를 주면 본 것과 해석을 나눠 정리합니다. 기기라면 이미 있는 제품부터 찾아봅니다. 사람을 만나는 일은 직접 합니다 |
 | `/product:prd` | 가진 자료로 기획서를 씁니다. 빈 곳마다 답을 제안하고, 다 쓴 뒤 모순과 빠진 경우를 점검합니다 |
 | `/product:task` | 요청, 대화, 검토에서 나온 지적을 일감으로 만듭니다. 완료 조건을 붙이고, 트래커가 있으면 올립니다 |
-| `/product:wireframe` | 화면의 모양과 동작을 질문 하나씩으로 맞춥니다. 글로 그린 거친 그림을 함께 보여 줍니다. 아무것도 쓰지 않습니다 |
-| `/product:design` | 화면을 그리고 고치는 일을 모두 맡습니다. Figma 페이지나 HTML 파일에 그립니다. 빠진 화면을 채우고, 어디로 이어지는지 표시하고, 색을 토큰에 연결하고, 검수에서 나온 것을 고칩니다 |
-| `/product:review` | 기획서와 디자인을 함께 검수하고, 어느 쪽도 고치지 않습니다. 빈틈과 모순, 규칙, 사용성, 한쪽에만 있는 것을 봅니다. 그에 따라 고칠 일감도 알려 줍니다 |
-| `/product:prototype` | 시안을 누르고 입력할 수 있는 화면 하나로 만듭니다 |
-| `/product:code` | 시안을 제품 코드에 풀 리퀘스트(변경 제안)로 넣습니다. 내 프로젝트라면 데이터를 보관하는 화면 뒤의 서버도 함께 만듭니다 |
-| `/product:qa` | 돌아가는 화면을 시안과 일감의 완료 조건에 견줍니다. 확인한 줄마다 사진을 남깁니다 |
+| `/product:sketch` | 제대로 그리기 전에 방향을 맞춥니다. 화면은 질문 하나씩, 글로 그린 거친 그림과 함께 맞추고 아무것도 쓰지 않습니다. 기기는 거친 그림 다섯에서 여덟 장을 그려 고르게 합니다 |
+| `/product:design` | 화면을 그리고 고치는 일을 모두 맡습니다. Figma 페이지나 HTML 파일에 그립니다. 빠진 화면을 채우고, 어디로 이어지는지 표시하고, 누르면 어떻게 반응하는지 정하고, 색을 토큰에 연결하고, 검수에서 나온 것을 고칩니다. 기기는 형태를 실제 비율과 3D로 잡고, 빛과 소리를 정한 뒤 재질을 정합니다 |
+| `/product:review` | 기획서와 디자인을 함께 검수하고, 어느 쪽도 고치지 않습니다. 빈틈과 모순, 규칙, 사용성, 한쪽에만 있는 것을 봅니다. 그에 따라 고칠 일감도 알려 줍니다. 기기는 신호마다 부품이 있는지, 몸체와 앱이 같은 말을 하는지 봅니다 |
+| `/product:prototype` | 시안을 누르고 입력할 수 있는 화면 하나로 만듭니다. 기기는 가장 큰 의문을 아무것도 사지 않고 써 보게 합니다 |
+| `/product:build` | 시안을 제품 코드에 풀 리퀘스트(변경 제안)로 넣습니다. 내 프로젝트라면 데이터를 보관하는 화면 뒤의 서버도 함께 만듭니다. 기기는 살 부품, 조립 순서, 기기 속 프로그램을 만듭니다 |
+| `/product:qa` | 돌아가는 화면이나 다 만든 기기를 시안과 일감의 완료 조건에 견줍니다. 확인한 줄마다 증거를 남깁니다 |
 | `/product:whats-new` | 가벼운 릴리즈 노트입니다. 배포로 바뀐 것을 쓰는 사람에게 알립니다. 어디가, 누구에게, 무엇을 해야 하는지 적고, 바뀐 것마다 실제 화면을 GIF로 보여 줍니다 |
 | `/product:slides` | 문서나 숫자로 발표 자료를 만듭니다. 여러분의 템플릿을 따르고, Figma Slides나 PDF로 저장되는 HTML 파일로 나옵니다 |
 | `/product:worklog` | 움직인 일과 정한 일을 하루 한 파일로 적습니다. 나중에 기간을 정해 자기 평가에 쓸 문장으로 바꿉니다 |
@@ -83,6 +83,23 @@ flowchart LR
 어디서 시작해도 됩니다. 기획서가 없으면 `review`는 읽은 기획서가 없다고 밝히고 디자인만 검수합니다. 트래커가 없으면 일감은 폴더 안의 파일이 됩니다.
 
 **묻지 않고 여러분의 도구에 쓰지 않습니다.** Figma, 기획서, 티켓, 브랜치 모두 먼저 보여 주고 go를 기다립니다. `worklog`만 예외입니다. 예약해 두고 돌릴 수 있도록 자기 파일을 여러분 컴퓨터에 바로 씁니다.
+
+### 화면만이 아니라 기기도
+
+손에 잡히는 제품도 같은 스킬로 만듭니다. 화면인지, 기기인지, 둘을 함께 쓰는 제품인지는 요청과 기획서, 폴더를 보고 스킬이 가려내어 말해 줍니다. 정해 두려면 `meta.mode`를 `digital`, `physical`, `both` 중 하나로 적습니다.
+
+```
+1  prd         지켜야 할 것       크기, 예산, 누가 어디서 쓰는지
+2  research    이미 있는 것       실제 제품과 그 크기
+3  sketch      어느 방향인지      거친 그림 다섯에서 여덟 장, 크기는 아직 없음
+4  prototype   가장 큰 의문       아무것도 사지 않고 써 보기
+5  design      형태와 반응        크기, 3D, 빛과 소리, 그다음 재질
+6  review      돈 쓰기 전에       신호마다 그것을 내는 부품이 있는지
+7  build       작동하는 하나      살 부품, 조립, 기기 속 프로그램
+8  qa          약속대로인지       직접 써 보고 정한 것과 견줌
+```
+
+단계마다 여러분이 고르도록 멈추고 파일을 남기므로 몇 주 뒤에 이어 갈 수 있습니다. 건너뛰어도 됩니다. 작동하는 하나를 만드는 데서 끝납니다. 공장 생산, 인증, 회로 기판 설계는 다루지 않습니다. 주문은 Claude가 하지 않습니다.
 
 ### 처음 5분
 
@@ -101,7 +118,7 @@ flowchart LR
 |---|---|---|
 | `design` | Figma 페이지에 그립니다 | 폴더 안의 HTML 파일에 그립니다. 두 번 누르면 열립니다 |
 | `review` | 모든 규칙과 기준을 봅니다 | HTML 파일도 똑같이 봅니다. 컴포넌트 기본값, 색 모드, 배치 안쪽처럼 Figma에만 있는 것은 뺍니다. 그림은 사용성만 봅니다 |
-| `prototype` `code` | 페이지를 읽습니다 | HTML 파일이나 그림을 읽습니다. 그림에서 읽은 크기는 어림값입니다 |
+| `prototype` `build` | 페이지를 읽습니다 | HTML 파일이나 그림을 읽습니다. 그림에서 읽은 크기는 어림값입니다 |
 | `qa` | 페이지나 그 예전 버전과 견줍니다 | HTML 파일과 견줍니다. 그림에서는 수치를 재지 않습니다 |
 | `slides` | Figma Slides | PDF로 저장되는 HTML 파일 |
 
@@ -131,6 +148,8 @@ flowchart LR
 
 <img src=".github/lint-catches.png" alt="멀리서는 잘 보이지 않지만 규칙 검사가 알려 주는 Figma 페이지의 실수" width="100%">
 
+**기기.** 폴더 안의 파일들이 디자인입니다. 빛, 소리, 움직임마다 그 일을 알아차리는 부품, 보여 주는 부품, 전원이 있어야 하고, 이것은 스크립트가 확인합니다. 크기와 쓰는 시간, 돈은 다시 더해 봅니다. 앱과 함께 쓰는 제품이면 한 가지 일을 기기와 앱이 다르게 말하거나 아무도 말하지 않는 것을 찾습니다.
+
 **사용성.** 화면마다 [`plugins/product/criteria`](plugins/product/criteria/README.md)의 기준으로 판단합니다. 만든 사람이 직접 정한 기준이 먼저입니다. 대부분 실제 시안을 고친 데서 나왔습니다. 그다음이 널리 알려진 원칙입니다. 지적에는 어떤 기준인지, 무엇을 봤는지, 어떻게 고칠지, 그대로 두면 어떻게 되는지가 붙습니다. 기준이 없으면 지적하지 않습니다.
 
 | 기준 | 짧게 말하면 |
@@ -157,9 +176,11 @@ flowchart LR
 | `design`, `prototype`, `slides` | 짧은 기획서에서 화면, 움직이는 시제품, 발표 자료까지, Figma 없이 | [`design/proof`](plugins/product/skills/design/proof/without-figma.md) |
 | `whats-new` | 바뀐 것 다섯 가지를 적은 공지, 하나는 찍을 화면이 없음 | [`whats-new/proof`](plugins/product/skills/whats-new/proof/README.md) |
 | `prototype`, `qa` | 결함을 심은 화면, 그리고 시제품 | [`qa/proof`](plugins/product/skills/qa/proof/README.md) |
+| `sketch`, `design`, `prototype` | 책상 위 조명을 한 문장에서 형태까지 | [`sketch/proof`](plugins/product/skills/sketch/proof/README.md) |
+| `review`, `build` | 앱과 함께 쓰는 타이머에 심어 둔 문제 일곱 가지, 적은 예산으로 조명을 만드는 계획 | [`review/proof/body`](plugins/product/skills/review/proof/body/README.md), [`build/proof`](plugins/product/skills/build/proof/device.md) |
 | `slides` | 이 설명서로 만든 다섯 장짜리 발표 자료, Figma 기본 템플릿 | [`slides/proof`](plugins/product/skills/slides/proof/README.md) |
 
-모두 규모가 작고, 만든 사람이 꾸민 시험입니다. 잘못된 점도 함께 적었습니다.
+모두 규모가 작고, 만든 사람이 꾸민 시험입니다. 잘못된 점도 함께 적었습니다. 기기는 요구 사항을 모두 준 눈가림 비교에서 Claude만 쓸 때보다 낫다는 결과가 나오지 않았습니다. 이 단계들이 더하는 것은 중간에 직접 고르고, 나중에 이어 갈 수 있다는 점입니다.
 
 ---
 
@@ -177,11 +198,12 @@ flowchart LR
 
 | 쓰고 있다면 | 어느 스킬 | 있으면 | 없으면 |
 |---|---|---|---|
-| **Figma**(Anthropic 공식 마켓플레이스의 `figma` 플러그인) | `design` `review` `prototype` `code` `qa` `slides` `wireframe` `prd` `task` | 시안을 Figma에서 읽고 그립니다. 그리려면 편집 좌석이 있어야 합니다 | 폴더 안의 HTML 파일이나 그림 |
-| **GitHub**(로그인된 `gh` 명령) | `task` `code` `prototype` `review` `qa` `worklog` `whats-new` | 일감은 이슈가 되고, 코드는 풀 리퀘스트가 됩니다 | 일감은 파일로 둡니다. 코드는 브랜치와 풀 리퀘스트에 넣을 글까지 만듭니다 |
-| **Notion** | `prd` `task` `review` `design` `wireframe` `qa` `worklog` `whats-new` | 기획서, 일감, 새 소식을 Notion에 둡니다 | 폴더 안의 파일 |
+| **Figma**(Anthropic 공식 마켓플레이스의 `figma` 플러그인) | `design` `review` `prototype` `build` `qa` `slides` `sketch` `prd` `task` | 시안을 Figma에서 읽고 그립니다. 그리려면 편집 좌석이 있어야 합니다 | 폴더 안의 HTML 파일이나 그림 |
+| **GitHub**(로그인된 `gh` 명령) | `task` `build` `prototype` `review` `qa` `worklog` `whats-new` | 일감은 이슈가 되고, 코드는 풀 리퀘스트가 됩니다 | 일감은 파일로 둡니다. 코드는 브랜치와 풀 리퀘스트에 넣을 글까지 만듭니다 |
+| **Notion** | `prd` `task` `review` `design` `sketch` `qa` `worklog` `whats-new` | 기획서, 일감, 새 소식을 Notion에 둡니다 | 폴더 안의 파일 |
 | **Slack** | `prd` `task` `qa` `worklog` `whats-new` | 링크로 대화를 읽고, 일지에 그날 메시지를 담습니다 | 대화를 붙여 넣습니다. 일지에는 읽지 않았다고 적습니다 |
 | **Google Calendar** | `worklog` | 일지에 그날 회의를 담습니다 | 일지에 읽지 않았다고 적습니다 |
+| **3D Builds**(Claude가 직접 만드는 3D 모델, Artifacts 연결) | 기기를 다루는 `design` | 브라우저에서 돌려 보고 움직여 보는 모델을 만듭니다. 여러분의 claude.ai 계정에 저장되므로 처음 만들기 전에 묻습니다 | CAD 스킬이 있으면 그것으로, 없으면 실제 비율의 도면으로 |
 
 하나 더 있습니다. Figma 접근 토큰이 있으면 `qa`가 시안의 예전 버전과도 견줍니다. 없으면 지금 시안을 쓰고 그렇다고 밝힙니다.
 
@@ -229,11 +251,13 @@ claude plugin uninstall pm@byjunyoung
 |---|---|
 | `/pm:prd` | `/product:prd` |
 | `/pm:task` | `/product:task` |
-| `/fig:sketch` | `/product:wireframe` |
+| `/product:wireframe` | `/product:sketch`. 2.0.0부터 |
+| `/product:code` | `/product:build`. 2.0.0부터 |
+| `/fig:sketch` | `/product:sketch` |
 | `/fig:prep` `/fig:draw` `/fig:arrows` `/fig:tokens` | `/product:design` |
 | `/fig:lint` | `/product:review`. 사용성과 기획서도 함께 봅니다 |
 | `/fig:proto` | `/product:prototype` |
-| `/fig:code` | `/product:code` |
+| `/fig:code` | `/product:build` |
 | `/fig:design-qa` `/pm:qa` | `/product:qa`. 한 번에 봅니다 |
 | `/fig:deck` | `/product:slides` |
 | `/pm:log` `/pm:log-review` | `/product:worklog` |

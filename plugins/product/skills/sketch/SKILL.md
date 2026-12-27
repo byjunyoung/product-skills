@@ -1,12 +1,14 @@
 ---
-name: wireframe
-description: Agrees how a screen should look and work in the conversation before anything is drawn, one decision at a time, with a recommendation that says which written criterion it rests on, a rough text picture of each moment and what differs from today, writing nothing anywhere. Triggers - "/product:wireframe", "sketch this first", "wireframe this", "what would this screen look like", "와이어프레임 먼저", "스케치부터 해줘", "방향부터 맞추자".
-allowed-tools: AskUserQuestion, Bash, Read, Glob, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_screenshot, mcp__claude_ai_Notion__notion-fetch
+name: sketch
+description: Agrees a direction before anything is designed, one decision at a time, each with a recommendation - how a screen should look and work, in text, or for a device a page of rough ideas, the chosen one and the role of each control. Triggers - "/product:sketch", "sketch this first", "wireframe this", "what would this screen look like", "sketch this device", "와이어프레임 먼저", "스케치부터 해줘", "방향부터 맞추자", "이 기기 스케치해줘", "버튼 역할 정해줘".
+allowed-tools: AskUserQuestion, Bash, Read, Write, Edit, Glob, WebSearch, WebFetch, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_screenshot, mcp__claude_ai_Notion__notion-fetch
 ---
 
-# product:wireframe — agree the direction before the file
+# product:sketch — agree the direction before the file
 
-Where a screen will look or behave differently, the direction is agreed here first, in text. **Nothing is written**: not to the design file, not to disk, not to a page.
+Where something will look or behave differently, the direction is agreed here first. For a screen that is a wireframe in text, and **nothing is written**: not to the design file, not to disk, not to a page.
+
+**Mode.** Nothing in the request, the spec, the folder or `meta.mode` speaks of a body: a screen, go on. Otherwise read `${CLAUDE_PLUGIN_ROOT}/_common/mode.md` first. For a body [`device.md`](device.md) leads, and what it settles is kept in a file. What follows is for a screen.
 
 **Part of a plugin.** The scripts and criteria this skill reads ship beside it under `${CLAUDE_PLUGIN_ROOT}`. If that path does not resolve, stop and say the plugin itself is needed.
 
@@ -15,12 +17,14 @@ Where a screen will look or behave differently, the direction is agreed here fir
 - "sketch this first", "wireframe this", "what would this screen look like"
 - A screen is about to change and nobody has pictured it yet
 - Before a spec is written for a screen whose layout is not settled
+- A device needs ideas, one of them chosen, and the role of its controls
 
 ## When NOT to invoke
 
 - A stub that already settles the layout, writing into the design file, or a picture to look at instead of text → `/product:design`
+- Sizes, or a drawing to scale, of a device → `/product:design`
 - Finding out what is wrong with a screen that exists → `/product:review`
-- Writing the requirements down → `/product:prd`, which takes a wireframe agreed in the same conversation as settled
+- Writing the requirements down → `/product:prd`, which takes a sketch agreed in the same conversation as settled
 
 ## Inputs
 

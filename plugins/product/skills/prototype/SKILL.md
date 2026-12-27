@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Makes one page you can press and type into, where input, checks, saving and errors really work, from a Figma design, an HTML design, pictures or a spec entry, and proves it in a browser. Triggers - "/product:prototype", "make a working prototype", "make this design clickable", "let me try this flow", "프로토타입 만들어줘", "시제품 만들어줘", "실제로 눌러보게 해줘", "클릭되게 만들어줘".
+description: Makes one page you can press and type into, where input, checks, saving and errors really work, from a design, pictures or a spec entry, and proves it in a browser. For a device, tries its largest unknown with nothing bought. Triggers - "/product:prototype", "make a working prototype", "make this design clickable", "let me try this flow", "프로토타입 만들어줘", "시제품 만들어줘", "실제로 눌러보게 해줘", "클릭되게 만들어줘", "사기 전에 시험해보자".
 allowed-tools: AskUserQuestion, Bash, Read, Write, Edit, Glob, Grep, Skill, mcp__plugin_figma_figma__get_design_context, mcp__plugin_figma_figma__get_screenshot, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_variable_defs, mcp__plugin_figma_figma__create_session, mcp__plugin_figma_figma__use_figma, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__browser_batch, mcp__claude-in-chrome__javascript_tool, mcp__claude-in-chrome__read_console_messages
 ---
 
@@ -10,10 +10,14 @@ allowed-tools: AskUserQuestion, Bash, Read, Write, Edit, Glob, Grep, Skill, mcp_
 
 One HTML file that opens on a double click. It is close to the design in looks, exact in words, and behaves for real. For a pixel-exact show, use pictures of the design instead.
 
+**Mode.** Nothing in the request, the spec, the folder or `meta.mode` speaks of a body: a screen, go on. Otherwise read `${CLAUDE_PLUGIN_ROOT}/_common/mode.md` first.
+
 | Document | Holds | Read |
 |---|---|---|
 | [`${CLAUDE_PLUGIN_ROOT}/_common/from-design.md`](../../_common/from-design.md) | What counts as done, reading the design, proving it in a browser | before starting |
 | [`page.md`](page.md) | What the page has to do, its pictures, where it goes, publishing | before building |
+| [`device.md`](device.md) | Trying the largest unknown of a body | in `physical` and `both`, before the others |
+| [`body.md`](body.md) | A body and its screen on one page | when that is what is made |
 
 ## When to invoke
 
@@ -22,8 +26,8 @@ One HTML file that opens on a double click. It is close to the design in looks, 
 
 ## When NOT to invoke
 
-- Putting a design into the product's own code → `/product:code`
-- Changing the design itself → `/product:design`; agreeing on a direction → `/product:wireframe`
+- Putting a design into the product's own code → `/product:build`
+- Changing the design itself → `/product:design`; agreeing on a direction → `/product:sketch`
 - Comparing what is on a server with its design → `/product:qa`
 
 ## Settings
@@ -38,7 +42,7 @@ A non-zero exit prints one line; show it and stop.
 
 ## Procedure
 
-The four steps of `from-design.md`, with `page.md` as the third.
+The four steps of `from-design.md`, with `page.md` as the third. For a body, those of `device.md`, which says when a page is the way.
 
 ## Ends with
 

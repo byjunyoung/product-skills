@@ -1,6 +1,6 @@
 # From a design to something that runs
 
-What `/product:prototype` and `/product:code` both do before and after they build. `design-source.md`, beside this file, says which design it is and how each kind is opened.
+What `/product:prototype` and `/product:build` both do before and after they build. `design-source.md`, beside this file, says which design it is and how each kind is opened.
 
 ## 1. What counts as done
 
@@ -35,7 +35,7 @@ Both scripts only read. Each goes to `use_figma` as `const ROOT_ID = "<frame id>
 
 **Pictures.** The words are read off them and shown to the person before they are used. Sizes and colours are estimates: take them from the product's own styles where there are any, and name at the end what was estimated.
 
-**No design at all**: a spec entry can be enough for a prototype. Say that the looks are plain on purpose, and that what is being tried is the behaviour. For the product's code, agree the screen first, with `/product:wireframe` or `/product:design`.
+**No design at all**: a spec entry can be enough for a prototype. Say that the looks are plain on purpose, and that what is being tried is the behaviour. For the product's code, agree the screen first, with `/product:sketch` or `/product:design`.
 
 Whichever it is:
 

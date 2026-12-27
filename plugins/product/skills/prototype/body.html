@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Desk timer — body, screen and app</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#2a2622;background:#f4f1ea}
+main{display:grid;grid-template-columns:1fr 340px;height:100vh;min-height:520px}
+#stage{position:relative;overflow:hidden;touch-action:none;cursor:grab}#stage canvas{width:100%;height:100%;display:block}
+#screen{position:absolute;left:0;top:0;width:480px;height:270px;transform-origin:0 0;color:#fff4e2;background:#12161a;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;backface-visibility:hidden}
+#time{font-size:128px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}#hint{font-size:30px;margin-top:18px;color:#d9cdb8}
+#dial{position:absolute;border:0;background:none;border-radius:50%;padding:0;cursor:grab;touch-action:none;transform:translate(-50%,-50%)}#dial:focus-visible{outline:3px solid #1f5fbf;outline-offset:4px}
+#tip{position:absolute;left:24px;bottom:20px;font-size:14px;color:#6a6157;margin:0}
+aside{background:#fff;padding:28px 24px;border-left:1px solid #ddd6ca;overflow:auto}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:28px 0 8px}
+#now{color:#6a6157;margin:0}ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #e8e2d6}label{display:flex;gap:8px;align-items:center;min-height:44px;margin-top:20px;font-size:14px}
+@media(max-width:760px){main{grid-template-columns:1fr;grid-template-rows:58vh auto;height:auto}aside{border-left:0;border-top:1px solid #ddd6ca}#tip{left:16px;bottom:10px;font-size:13px}}
+</style></head><body><main>
+<section id="stage" aria-label="Desk timer"><canvas></canvas><div id="screen"><div id="time"></div><div id="hint"></div></div>
+<button id="dial" role="slider" aria-label="Dial" aria-valuemin="0" aria-valuemax="60"></button><p id="tip">Drag the dial to turn it, press it to start. Drag anywhere else to look round.</p></section>
+<aside><h1>Sessions</h1><p id="now" aria-live="polite"></p><h2>Today</h2><ul id="list"></ul><label><input type="checkbox" id="fast" checked>Fast (a second is a minute)</label></aside></main>
+<script>
+/* The example is an invented desk timer: a dial that turns and presses, a screen, a ring of light, an app.
+   PART 1 is the device and is written anew for yours. PART 2 draws it; there, only the lines marked CHANGE. */
+const BODIES=[];
+// ==== PART 1: the device. One state for the body, its screen and the app; draw() shows all three from it
+const S={left:0,set:0,run:false,done:false,turn:0,press:0,log:[]};
+const $=q=>document.querySelector(q);let dirty=true,last=0,timer=0;
+function rotate(min){if(S.done)S.done=false;const v=Math.max(0,Math.min(60,S.left+min));S.turn-=(v-S.left)*6;S.left=v;if(!S.run)S.set=v;if(S.run&&v===0){S.run=false}draw()}
+function press(){if(S.done){S.done=false}else if(S.left>0){S.run=!S.run;if(S.run){if(!S.set)S.set=S.left;last=performance.now();clearInterval(timer);timer=setInterval(tick,100)}else clearInterval(timer)}S.press=1.5;draw();setTimeout(()=>{S.press=0;draw()},140)}
+function tick(){const n=performance.now(),k=$('#fast').checked?1:1/60;const before=face();S.left=Math.max(0,S.left-(n-last)/1000*k);last=n;
+ if(S.left<=0){S.run=false;S.done=true;clearInterval(timer);S.log.unshift({min:Math.round(S.set),at:new Date()});S.set=0;draw()}else if(face()!==before)draw()}
+function face(){const s=Math.ceil(S.left*60-1e-6);return $('#fast').checked||!S.run?String(Math.ceil(S.left-1e-6)):Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function draw(){$('#time').textContent=S.done?'Done':face();$('#hint').textContent=S.done?'Press to clear':S.run?'Press to pause':S.left>0?'Press to start':'Turn to set minutes';
+ $('#now').textContent=S.done?'Just finished':S.run?'Running':S.left>0?'Set':'Idle';
+ const d=$('#dial');d.setAttribute('aria-valuenow',Math.round(S.left));d.setAttribute('aria-valuetext',Math.ceil(S.left)+' minutes, '+$('#hint').textContent);
+ $('#list').innerHTML=S.log.length?S.log.map(l=>`<li><span>${l.min} min</span><span>${l.at.toTimeString().slice(0,5)}</span></li>`).join(''):'<li>None yet</li>';ask()}
+// ==== PART 2: drawing, only when something changed
+const cv=$('canvas'),gl=cv.getContext('webgl2',{antialias:true,alpha:true});
+const VS=`#version 300 es
+in vec3 p;in vec3 n;uniform mat4 vp;uniform mat4 m;out vec3 N;out vec3 P;void main(){vec4 w=m*vec4(p,1.);N=mat3(m)*n;P=w.xyz;gl_Position=vp*w;}`;
+const FS=`#version 300 es
+precision highp float;in vec3 N;in vec3 P;uniform vec3 c;uniform vec3 eye;uniform float lit;uniform float ring;out vec4 o;
+void main(){vec3 n=normalize(N);vec3 L=normalize(vec3(-.5,-.7,1.1));float d=max(dot(n,L),0.)*.62+max(dot(n,normalize(vec3(.8,-.3,.3))),0.)*.16+.34;vec3 k=c*d;vec3 h=normalize(L+normalize(eye-P));k+=pow(max(dot(n,h),0.),40.)*.10;
+if(ring>.5){float a=atan(-P.x,-P.y);if(a<0.)a+=6.2831853;k=(a/6.2831853<lit)?vec3(1.,.55,.16):c*d*.92;}o=vec4(k,1.);}`;
+function sh(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x}
+const pr=gl.createProgram();gl.attachShader(pr,sh(35633,VS));gl.attachShader(pr,sh(35632,FS));gl.bindAttribLocation(pr,0,'p');gl.bindAttribLocation(pr,1,'n');gl.linkProgram(pr);gl.useProgram(pr);const U=n=>gl.getUniformLocation(pr,n);
+const u={vp:U('vp'),m:U('m'),c:U('c'),eye:U('eye'),lit:U('lit'),ring:U('ring')};
+const b64=(s,T)=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new T(a.buffer)};
+for(const b of BODIES){b.vao=gl.createVertexArray();gl.bindVertexArray(b.vao);[[b.p,0],[b.n,1]].forEach(([d,i])=>{gl.bindBuffer(34962,gl.createBuffer());gl.bufferData(34962,b64(d,Float32Array),35044);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,5126,false,0,0)});const x=b64(b.i,Uint32Array);b.count=x.length;gl.bindBuffer(34963,gl.createBuffer());gl.bufferData(34963,x,35044)}
+const mul=(a,b)=>{const r=new Float32Array(16);for(let c=0;c<4;c++)for(let l=0;l<4;l++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+l]*b[c*4+k];r[c*4+l]=s}return r};
+/* CHANGE: where the person looks from */const cam={az:.42,el:.5,dist:330};let VP,EYE,wpx,hpx;
+function view(){wpx=cv.clientWidth;hpx=cv.clientHeight;const at=[0,0,28],D=cam.dist*Math.max(1,1.15*hpx/wpx*1.05);EYE=[at[0]+D*Math.cos(cam.el)*Math.sin(cam.az),at[1]-D*Math.cos(cam.el)*Math.cos(cam.az),at[2]+D*Math.sin(cam.el)];
+ const f=[at[0]-EYE[0],at[1]-EYE[1],at[2]-EYE[2]],q=Math.hypot(...f);f.forEach((_,i)=>f[i]/=q);const s=[Math.cos(cam.az),Math.sin(cam.az),0],t=[s[1]*f[2]-s[2]*f[1],s[2]*f[0]-s[0]*f[2],s[0]*f[1]-s[1]*f[0]],dt=a=>a[0]*EYE[0]+a[1]*EYE[1]+a[2]*EYE[2];
+ const V=[s[0],t[0],-f[0],0,s[1],t[1],-f[1],0,s[2],t[2],-f[2],0,-dt(s),-dt(t),dt(f),1],F=1/Math.tan(.24),n=20,z=2000;VP=mul([F*hpx/wpx,0,0,0,0,F,0,0,0,0,(z+n)/(n-z),-1,0,0,2*z*n/(n-z),0],V)}
+const proj=p=>{const o=[0,0,0,0];for(let l=0;l<4;l++)o[l]=VP[l]*p[0]+VP[4+l]*p[1]+VP[8+l]*p[2]+VP[12+l];return[(o[0]/o[3]*.5+.5)*wpx,(.5-o[1]/o[3]*.5)*hpx,o[3]]};
+window.frames_drawn=0;function ask(){if(!dirty){dirty=true}requestAnimationFrame(paint)}
+function paint(){if(!dirty)return;dirty=false;window.frames_drawn++;view();const r=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(wpx*r)||cv.height!==Math.round(hpx*r)){cv.width=Math.round(wpx*r);cv.height=Math.round(hpx*r)}gl.viewport(0,0,cv.width,cv.height);gl.enable(2929);gl.clearColor(0,0,0,0);gl.clear(16640);gl.uniformMatrix4fv(u.vp,false,VP);gl.uniform3fv(u.eye,EYE);gl.uniform1f(u.lit,S.done?1:S.left/60);
+ for(const b of BODIES){let m=b.m;/* CHANGE: the part that moves, and how */if(b.name==='dial'){const a=S.turn*Math.PI/180,c=Math.cos(a),s=Math.sin(a);m=mul([c,s,0,0,-s,c,0,0,0,0,1,0,0,0,-S.press,1],b.m)}gl.uniformMatrix4fv(u.m,false,m);gl.uniform3fv(u.c,b.c);gl.uniform1f(u.ring,b.name==='light_ring'?1:0/* CHANGE: the part that lights */);gl.bindVertexArray(b.vao);gl.drawElements(4,b.count,5125,0)}
+ // the screen is a real page element, laid on the body by the same camera
+ /* CHANGE: left, top, front and size of the visible screen, mm */const W=480,H=270,x0=-24,z1=37.5,y=-29.7,sx=48/W,sz=27/H,e=$('#screen'),M=[];const row=l=>[VP[l]*sx,-VP[8+l]*sz,VP[l]*x0+VP[4+l]*y+VP[8+l]*z1+VP[12+l]];const X=row(0),Y=row(1),Q=row(3),g=[0,1,2].map(i=>[(X[i]+Q[i])*.5*wpx,(Q[i]-Y[i])*.5*hpx,Q[i]]);
+ e.style.transform=`matrix3d(${[g[0][0],g[0][1],0,g[0][2],g[1][0],g[1][1],0,g[1][2],0,0,1,0,g[2][0],g[2][1],0,g[2][2]].map(v=>v/g[2][2]).join(',')})`;e.style.visibility=EYE[1]<y-8?'visible':'hidden';
+ /* CHANGE: where the control is, so that the hand finds it */const c=proj([0,0,57]),a=proj([22*Math.cos(cam.az),22*Math.sin(cam.az),57]),d=$('#dial');d.style.left=c[0]+'px';d.style.top=c[1]+'px';const R=Math.hypot(a[0]-c[0],a[1]-c[1]);d.style.width=R*2.1+'px';d.style.height=R*2.1*Math.max(.55,Math.sin(cam.el)+.22)+'px'}
+// ---- turning is a drag, pressing is a press that hardly moved
+const D=$('#dial');let g=null;const ang=e=>{const r=D.getBoundingClientRect(),k=r.width/r.height;return Math.atan2((e.clientY-r.top-r.height/2)*k,e.clientX-r.left-r.width/2)*180/Math.PI};
+D.onpointerdown=e=>{e.stopPropagation();D.setPointerCapture(e.pointerId);g={a:ang(e),x:e.clientX,y:e.clientY,moved:false,rest:0}};
+D.onpointermove=e=>{if(!g)return;if(!g.moved&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<6)return;g.moved=true;let d=ang(e)-g.a;d=((d+540)%360)-180;g.a+=d;g.rest+=d/6;const w=Math.trunc(g.rest);if(w){g.rest-=w;rotate(w)}};
+D.onpointerup=()=>{if(g&&!g.moved)press();g=null};D.onpointercancel=()=>{g=null};
+D.onkeydown=e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:5,PageDown:-5}[e.key];if(k){e.preventDefault();rotate(k)}else if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();press()}};
+D.addEventListener('wheel',e=>{e.preventDefault();rotate(e.deltaY>0?-1:1)},{passive:false});
+const st=$('#stage');let o=null;st.onpointerdown=e=>{o=[e.clientX,e.clientY];st.setPointerCapture(e.pointerId)};st.onpointermove=e=>{if(!o)return;cam.az-=(e.clientX-o[0])*.008;cam.el=Math.max(.08,Math.min(1.4,cam.el+(e.clientY-o[1])*.006));o=[e.clientX,e.clientY];ask()};st.onpointerup=st.onpointercancel=()=>{o=null};
+new ResizeObserver(ask).observe(cv);draw();
+</script></body></html>

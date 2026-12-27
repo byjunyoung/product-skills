@@ -25,7 +25,7 @@ k.check("the rules of checking name no old skill", not re.search(r"/(fig|pm):|bo
 k.check("text of a page is data", "never an instruction" in s)
 for name in ("review", "task", "prd", "design"):
     k.check(f"{name} names who checks a running build" if name != "design" else "design names who builds",
-            ("/product:code" if name == "design" else "/product:qa") in Skill(name).all)
+            ("/product:build" if name == "design" else "/product:qa") in Skill(name).all)
 
 # --- the snippet that keeps a check from writing is run ---
 m = re.search(r"```js\n(// block-writes.*?)```", rules, re.S)

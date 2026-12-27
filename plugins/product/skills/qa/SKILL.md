@@ -1,12 +1,14 @@
 ---
 name: qa
-description: Checks a finished screen or feature on a running server, in one round with one report, against its design (layout, words, states, widths) and against what it was accepted on (the done conditions and QA steps of its task), with evidence for every line. Triggers - "/product:qa", "does the build match the design", "QA this", "run the acceptance checks", "write the QA report", "QA 해줘", "디자인 QA 해줘", "시안대로 나왔는지 봐줘", "인수 검수 해줘", "QA 보고서 만들어줘".
+description: Checks a finished screen or feature on a running server, or a device that was built, in one round with one report, against its design (layout, words, states, widths) and against what it was accepted on (the done conditions and QA steps of its task), with evidence for every line. Triggers - "/product:qa", "does the build match the design", "QA this", "run the acceptance checks", "write the QA report", "QA 해줘", "디자인 QA 해줘", "시안대로 나왔는지 봐줘", "인수 검수 해줘", "QA 보고서 만들어줘".
 allowed-tools: Agent, AskUserQuestion, Skill, Read, Write, Edit, Bash, Glob, ListAgents, SendMessage, mcp__claude_ai_Notion__notion-fetch, mcp__claude_ai_Notion__notion-search, mcp__claude_ai_Notion__notion-query-data-sources, mcp__claude_ai_Slack__slack_read_thread, mcp__plugin_figma_figma__get_screenshot, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__create_session, mcp__plugin_figma_figma__use_figma, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__browser_batch, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__find, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__javascript_tool, mcp__claude-in-chrome__gif_creator, mcp__claude-in-chrome__read_console_messages, mcp__claude-in-chrome__read_network_requests
 ---
 
 # product:qa — is it what was designed, and what was agreed
 
 **Part of a plugin.** The scripts this skill runs ship beside it under `${CLAUDE_PLUGIN_ROOT}`. If that path does not resolve, this file was installed on its own: stop and say the whole plugin is needed, rather than improvising what the scripts do.
+
+**Mode.** Nothing in the request, the spec, the folder or `meta.mode` speaks of a body: a screen, go on. Otherwise read `${CLAUDE_PLUGIN_ROOT}/_common/mode.md` first, then [`device.md`](device.md). 
 
 Work is finished when what it was accepted on is true on a running build, not when somebody has looked. **No verdict without a baseline**: not "this looks off" but "this differs from that frame", or "this condition is false".
 
@@ -27,6 +29,7 @@ Both run where both have a baseline. A person who names one gets that one.
 ## When to invoke
 
 - A build is on a dev or staging server, and has to be checked
+- A device was built, and has to be held against what it should do
 - The lines to check have to be agreed first, or run by somebody else (`plan`)
 - A round that was run needs its report (`report`)
 
@@ -34,7 +37,7 @@ Both run where both have a baseline. A person who names one gets that one.
 
 - Reviewing the design itself → `/product:review`
 - Writing the done conditions → `/product:task publish --contract`
-- Changing the code → `/product:code`
+- Changing the code → `/product:build`
 
 ## Settings
 

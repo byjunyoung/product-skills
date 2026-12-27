@@ -33,6 +33,8 @@ meta:
   profile: default          # name stamped on reports, so you know which config ran. null leaves it off
   language: auto            # document and report language — auto | en | ko | any BCP-47 tag.
                             # auto follows the language you are talking in, and so does null
+  mode: auto                # what the products here are: digital | physical (a device) | both (a device and an app).
+                            # auto works it out from the spec or the request and says so; so does null
 
 # =============================================================================
 # The design file
@@ -351,6 +353,14 @@ research:
     off: []                  # ids that are never recommended, e.g. [survey]. Empty or null: the whole pool
     extra_dirs: []           # folders of your own methods, in the same format, found from the folder of the file
                              # that names them. Empty or null: only the shipped ones
+
+# --- Physical ------------------------------------------------------------------
+# For a product that has a body: mode physical or both.
+physical:
+  dir: null                  # the folder devices are kept in, one folder each. null: asked once, offering the
+                             # current folder
+  maker: auto                # what makes the 3D model: 3d-builds | cad | drawing. auto: the first of these that is
+                             # there, and it says which
 
 # --- Sources -------------------------------------------------------------------
 # Draft quality scales with how much material goes in. false or null turns one off.

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Reading list</title>
+<style>
+:root{--ink:#22252b;--soft:#6b7280;--line:#e3e5ea;--accent:#2f5bd8;--danger:#b3261e;--move:180ms;--curve:cubic-bezier(.2,0,0,1)}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui;color:var(--ink);max-width:420px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0}ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);min-height:64px}
+small{color:var(--soft);display:block}button{font:inherit;border:0;background:none;color:var(--accent);min-height:44px;padding:0 8px;cursor:pointer}
+.sheet{position:fixed;inset:auto 0 0;margin:auto;max-width:420px;background:#fff;border-top:1px solid var(--line);padding:16px;transform:translateY(100%);transition:transform var(--move) var(--curve)}
+.sheet.open{transform:none}.danger{color:var(--danger)}
+</style>
+<header><h1>Reading list</h1><button>Add a book</button></header>
+<ul>
+<li><span>The Lighthouse Keeper<small>Ines Marlow · page 84 of 310</small></span><button onclick="s.classList.add('open')" aria-label="More for The Lighthouse Keeper">More</button></li>
+<li><span>Salt and Paper<small>Tomas Reuel · not started</small></span><button onclick="s.classList.add('open')" aria-label="More for Salt and Paper">More</button></li>
+<li><span>A Field Guide to Fog<small>Ada Brink · finished 2 March</small></span><button onclick="s.classList.add('open')" aria-label="More for A Field Guide to Fog">More</button></li>
+</ul>
+<div class="sheet" id="s"><button>Mark as finished</button><br><button class="danger">Remove from the list</button><br><button onclick="s.classList.remove('open')">Close</button></div>
+</html>

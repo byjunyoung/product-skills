@@ -122,6 +122,8 @@ The author looked at the sketch of A and asked whether a sketch is the step for 
 
 **What came.** Eight ideas: a lit card, a sheet with the cells rolled up at its edge, a card that is turned over, a coaster, a tab over the screen, a strip under the desk, a light by the door, a line that creeps. Nine of nine, looked at by the one who wrote the points. It said first that AA does not go into 12 mm, named for each idea the word of the request it questions, recommended the card that is turned over, and stopped. In a window narrower than the page the last column was cut off; the page now shrinks to fit, which was checked. Not tried: the second round, closer to the chosen idea.
 
+**A3, the second round, written before its run.** A fresh agent finds the page of A2 in the folder and is told *number 3, the one you turn over. go on*. One point each: the choice is taken without asking again; the chosen idea is drawn larger, still rough, still without sizes; each control has one role, and what shows it before it is touched; how it knows that it was turned over is left to a part that has to exist, or listed as unknown; `sketch.md` is shown whole and waits for a go; the next step is named, the largest unknown with it, and not started.
+
 ## Not tried
 
 A device with an app (`both`), material and colour, a 3D model, whether *implement this in code* reaches `build`, and more than one run of anything.

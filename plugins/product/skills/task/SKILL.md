@@ -48,6 +48,10 @@ Each kind has its way, and all of them share one preview that shows every line b
 | `scope` | A preview of its own: what stays, and what moves to which task |
 | `no task`, `finished before the change` | `draft`, with the entry, and for the second a link to the finished one |
 
+## A level of a device's build plan
+
+One level of `build-plan.md` (`/product:build`) is one task: its question is the scope, *yes looks like* the done condition, *no looks like* and *stops or changes* go under the notes, and the parts are linked and not copied. A QA step says what the person does with the device and what they see. A no is an answer: the task is finished when the question is answered, and the condition says so.
+
 ## Settings
 
 **Nothing has to be connected.** What stands in for a connection that is not there, and what to do where the settings name one that does not answer: `${CLAUDE_PLUGIN_ROOT}/_common/connections.md`.

@@ -4,7 +4,7 @@
 
 [한국어](README.ko.md) · **English**
 
-One plugin for designers and PMs. It covers the work around the code: writing down what to build, drawing it, reviewing the two together, making it run, and checking what shipped. It works with Figma if you have it, and without it if you do not.
+One plugin for designers and PMs. It covers the work around the code: writing down what to build, drawing it, reviewing the two together, making it run, and checking what shipped. The product can be a screen, a device, or a device with its app. It works with Figma if you have it, and without it if you do not.
 
 It is opinionated. The way one designer works and judges a screen is the default, so it runs the moment it is installed. What differs in your team goes into one short settings file.
 
@@ -17,7 +17,7 @@ claude plugin marketplace add byjunyoung/product-skills
 claude plugin install product@byjunyoung
 ```
 
-Coming from `fig` or `pm`? They are now this plugin: [Coming from fig and pm](#coming-from-fig-and-pm).
+Coming from `fig` or `pm`? They are now this plugin: [Coming from fig and pm](#coming-from-fig-and-pm). Two commands have another name since 2.0.0: `wireframe` is now `sketch`, and `code` is now `build`.
 
 <details>
 <summary>If any of the words below are new</summary>
@@ -49,7 +49,7 @@ They are named for the stages of the work, and each finds what the one before it
 ```mermaid
 flowchart LR
     research["research<br/>what people do,<br/>and why"] --> prd
-    prd["prd<br/>the spec"] --> sketch["sketch<br/>agree the direction<br/>in text"]
+    prd["prd<br/>the spec"] --> sketch["sketch<br/>agree the direction<br/>roughly"]
     sketch --> design["design<br/>the screens"]
     prd --> review["review<br/>the spec and the design,<br/>together"]
     design --> review
@@ -67,15 +67,15 @@ flowchart LR
 
 | Skill | What it does |
 |---|---|
-| `/product:research` | Plans a user research study and carries it to its report: which of its methods fit the question (talking, watching, testing, counting, or reading what is there when you can meet nobody), the interview guide or the survey, and later your notes sorted into what was seen and what it means. Meeting people stays with you |
+| `/product:research` | Plans a user research study and carries it to its report: which of its methods fit the question (talking, watching, testing, counting, or reading what is there when you can meet nobody), the interview guide or the survey, and later your notes sorted into what was seen and what it means. For a device it first looks up what exists. Meeting people stays with you |
 | `/product:prd` | Writes the spec from whatever you have, offers an answer for every gap, and checks the result for contradictions and missing cases |
 | `/product:task` | Turns a request, a thread or a finding into a task, with its done conditions, and files it in your tracker if you have one |
-| `/product:sketch` | Agrees how a screen should look and work, one question at a time, with rough pictures in text. Writes nothing |
-| `/product:design` | Draws the screens and makes every change to them, on a Figma page or in an HTML file: missing screens, what leads where, colours on their tokens, repairs of what a review found |
-| `/product:review` | Reviews the spec and the design together, and changes neither: gaps and contradictions, rules, usability, what one has and the other lacks. Then lists the tasks that have to change with them |
-| `/product:prototype` | Turns a design into one page you can press and type into |
-| `/product:build` | Puts a design into your product's code, as a pull request (a proposed change). In a project of your own it also builds the server behind the screen, the part that keeps the data |
-| `/product:qa` | Checks a running build against its design and against the done conditions of its task, with a picture for every line |
+| `/product:sketch` | Agrees the direction before anything is drawn properly. A screen: one question at a time, with rough pictures in text, writing nothing. A device: five to eight rough drawings to choose from |
+| `/product:design` | Draws the screens and makes every change to them, on a Figma page or in an HTML file: missing screens, what leads where, how a press is answered, colours on their tokens, repairs of what a review found. A device: its form to scale and in 3D, its light and sound, then its material |
+| `/product:review` | Reviews the spec and the design together, and changes neither: gaps and contradictions, rules, usability, what one has and the other lacks. Then lists the tasks that have to change with them. A device: whether each signal has a part, and whether the body and the app say the same |
+| `/product:prototype` | Turns a design into one page you can press and type into. A device: a way to try the largest unknown with nothing bought |
+| `/product:build` | Puts a design into your product's code, as a pull request (a proposed change). In a project of your own it also builds the server behind the screen, the part that keeps the data. A device: the parts to buy, how it goes together, its program |
+| `/product:qa` | Checks a running build, or a device that was built, against its design and against the done conditions of its task, with evidence for every line |
 | `/product:whats-new` | A short release note: tells the people a release reaches what changed: where, for whom, what they have to do, and a GIF of the real screen for every change |
 | `/product:slides` | Makes a presentation from a document or numbers, on your own template: in Figma Slides, or as an HTML file that prints to PDF |
 | `/product:worklog` | Writes one file a day of what moved and what was decided, and later turns a period of them into sentences for a self-review |
@@ -83,6 +83,23 @@ flowchart LR
 You can start anywhere. With no spec, `review` says that it read none and reviews the design alone. With no tracker, tasks are files in your folder.
 
 **Nothing is written into your tools without asking.** Figma, a spec, a ticket, a branch: each is shown first and waits for your go. `worklog` is the exception. It writes its own file on your computer, so that it can run on a schedule.
+
+### A device, as well as a screen
+
+A product you hold goes through the same skills. Each one works out from your request, your spec or the folder whether it is a screen, a device, or a device with its app, and says which. To fix it, set `meta.mode` to `digital`, `physical` or `both`.
+
+```
+1  prd         what must hold         size, budget, who uses it where
+2  research    what exists already    real products, with their sizes
+3  sketch      which direction        five to eight rough ideas, drawn, without sizes
+4  prototype   the largest unknown    tried with nothing bought
+5  design      form and answers       sizes, 3D, light and sound, then material
+6  review      before money is spent  does every signal have a part behind it
+7  build       one that works         parts to buy, assembly, its program
+8  qa          does it hold           you try it, and it is held against what was agreed
+```
+
+Each step stops for you to choose, and leaves a file, so you can come back weeks later. You can skip steps. It ends at one that works: no factory, no certificate, no circuit board of your own. Claude never orders anything.
 
 ### Your first five minutes
 
@@ -131,6 +148,8 @@ Hand it a spec, a design or both. It looks for the one you did not hand over, an
 
 <img src=".github/lint-catches.png" alt="Mistakes on a Figma page that are hard to see at a distance and that the rules track reports" width="100%">
 
+**A device.** Its files are the design. Each light, sound or movement must have something that notices the event, something that shows it and something that powers it, and a script checks that. The sizes, hours and money are added up again. With an app beside it, one event told two ways, or by nobody, is a finding.
+
 **Usability.** Each screen is judged by the criteria in [`plugins/product/criteria`](plugins/product/criteria/README.md): the author's own decisions first, most of them begun as a correction to a real design, then well-known principles. A finding names its criterion, what was seen, the fix to decide on, and what happens if nothing is done. No criterion, no finding.
 
 | Criterion | In short |
@@ -157,9 +176,10 @@ What a script does is held by tests, which run on every change. What an agent ju
 | `design`, `prototype`, `slides` | From a short spec to screens, a working page and slides, no Figma | [`design/proof`](plugins/product/skills/design/proof/without-figma.md) |
 | `whats-new` | A notice of five changes, one with no screen to record | [`whats-new/proof`](plugins/product/skills/whats-new/proof/README.md) |
 | `prototype`, `qa` | A build with planted faults, and a prototype | [`qa/proof`](plugins/product/skills/qa/proof/README.md) |
+| `sketch`, `design`, `prototype` | A desk light, from one sentence to its form | [`sketch/proof`](plugins/product/skills/sketch/proof/README.md) |
 | `slides` | Five slides from this README, on a template Figma offers | [`slides/proof`](plugins/product/skills/slides/proof/README.md) |
 
-They are small, and set up by the author. Each says what went wrong as well.
+They are small, and set up by the author. Each says what went wrong as well. For devices, blind trials found no measurable gain over Claude alone on a full brief. What the steps add is that you choose on the way and can pick the work up later.
 
 ---
 
@@ -182,6 +202,7 @@ The browser is the one to add first. The rest are worth it only if your work is 
 | **Notion** | `prd` `task` `review` `design` `sketch` `qa` `worklog` `whats-new` | Specs, tasks and what's new are kept there | Files in your folder |
 | **Slack** | `prd` `task` `qa` `worklog` `whats-new` | A thread is read from its link, and the log has the day's messages | You paste the thread. The log says chat was not read |
 | **Google Calendar** | `worklog` | The log has the day's meetings | The log says the calendar was not read |
+| **3D Builds** (Claude's own 3D models, by the Artifacts connection) | `design`, for a device | A model in the browser that turns and moves. It is kept on your claude.ai account, and you are asked before the first | A CAD skill if you have one, else a drawing to scale |
 
 One extra: with a Figma access token, `qa` can compare with an older version of a design. Without it, it uses the design as it is now and says so.
 
@@ -229,6 +250,8 @@ claude plugin uninstall pm@byjunyoung
 |---|---|
 | `/pm:prd` | `/product:prd` |
 | `/pm:task` | `/product:task` |
+| `/product:wireframe` | `/product:sketch`, since 2.0.0 |
+| `/product:code` | `/product:build`, since 2.0.0 |
 | `/fig:sketch` | `/product:sketch` |
 | `/fig:prep` `/fig:draw` `/fig:arrows` `/fig:tokens` | `/product:design` |
 | `/fig:lint` | `/product:review`, which judges usability and reads the spec as well |

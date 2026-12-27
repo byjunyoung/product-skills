@@ -23,6 +23,7 @@ Say it in the first message, with where it came from: `Mode: physical, from the 
 | `sketch.md`, `sketch.html` | `sketch` | What was said and what is assumed, the rough ideas, the chosen one, the role of each control |
 | `form.md` | `design` | Sizes, parts inside, the model, finish |
 | `interaction.md` | `design` | What happens and how the device answers |
+| `build-plan.md`, `assembly.md`, `code/` | `build` | Questions in order, parts to order, how it goes together, the program |
 | `log.md` | whoever tries something | A line per try: date │ question │ expected │ found │ what it changes |
 
 ## The steps of a body

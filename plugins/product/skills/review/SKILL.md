@@ -1,6 +1,6 @@
 ---
 name: review
-description: Reviews a spec and its design together before the work is built - contradictions and gaps, rule violations, usability, what one has and the other lacks - gives one verdict, and lists the tasks that have to change with them. Changes nothing. Triggers - "/product:review", "review the spec", "review this design", "is this ready to build", "which tasks have to change", "검수해줘", "기획서 검토해줘", "디자인 검토해줘", "개발 넘겨도 되는지 봐줘", "일감도 고칠 거 있는지 봐줘".
+description: Reviews a spec and its design together before the work is built - contradictions and gaps, rule violations, usability, what one has and the other lacks - gives one verdict, and lists the tasks that have to change. For a device also its parts and signals. Changes nothing. Triggers - "/product:review", "review the spec", "review this design", "is this ready to build", "which tasks have to change", "검수해줘", "기획서 검토해줘", "디자인 검토해줘", "개발 넘겨도 되는지 봐줘", "일감도 고칠 거 있는지 봐줘".
 allowed-tools: Agent, AskUserQuestion, Bash, Read, Edit, Write, mcp__plugin_figma_figma__create_session, mcp__plugin_figma_figma__use_figma, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_screenshot, mcp__claude_ai_Notion__notion-fetch, mcp__claude_ai_Notion__notion-search, mcp__claude_ai_Notion__notion-query-data-sources, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__javascript_tool
 ---
 
@@ -17,6 +17,7 @@ Answers one question: **can this be built as it stands?**
 | [`html.md`](html.md) | The same for an HTML design, and what is left of it for pictures | when it is not |
 | [`usability.md`](usability.md) | The usability track, and how the spec is found | when there is a design |
 | [`match.md`](match.md) | The spec against the design: not drawn, not in the spec, said two ways | when there are both |
+| [`device.md`](device.md) | A body: its controls and signals against its parts, its screen and the spec | when `${CLAUDE_PLUGIN_ROOT}/_common/mode.md` says `physical` or `both` |
 | [`tasks.md`](tasks.md) | The tasks that have to change | when there are tasks |
 | [`report.md`](report.md) | The report and its one verdict, `PASS`, `GATE PASS` or `BLOCKED` | always |
 
@@ -64,7 +65,7 @@ python3 ${CLAUDE_PLUGIN_ROOT}/_common/scripts/lib/resolve-config.py --js <fileKe
 
 1. **Settle the scope** and say it: which spec, which design, which tasks, which settings.
 2. **Spec, rules, usability.** They do not depend on each other, so their calls can go out together.
-3. **Match**, once both sides have been read.
+3. **Match**, once both sides have been read. Where the request, the spec, the folder or `meta.mode` speaks of a body, `device.md` as well. With no design but a device's folder, that is the design.
 4. **Tasks**, last, since the findings say where the spec and the design are still going to move.
 5. **Report**, by `report.md`, once `${CLAUDE_PLUGIN_ROOT}/_common/hand-over.md` has been gone through: the report's own numbers, and *Newer beats older* for the sources it was judged by.
 6. **Only if asked, write**: an exception, or observations, each behind a preview and a go. Then run again what produced the finding, and show the result.

@@ -38,5 +38,17 @@ m = de.docs.get("model.md", "")
 c("where the model is kept is said before the first", "Before the first 3D Builds model" in m)
 c("every maker of the setting has a row", all(f"| `{x}` |" in m for x in ("3d-builds", "cad", "drawing")))
 c("the page for a body reports what disagreed", "What disagreed is the result" in pr.docs.get("body.md", ""))
+rest = {n: Skill(n) for n in ("research", "build", "review", "qa")}
+later = {n: k.docs.get("device.md", "") for n, k in rest.items()}
+c("the later ones have a document for a body, a short one", all(0 < t.count("\n") < 80 for t in later.values()))
+c("they are told of the mode, and a screen goes on", all("a screen, go on. Otherwise read `${CLAUDE_PLUGIN_ROOT}/_common/mode.md`" in rest[n].text for n in ("research", "build", "qa")) and "_common/mode.md" in rest["review"].text)
+c("the person decides the money", "Nothing is ordered here" in later["build"])
+c("a level says what a yes is before it is built", "before it is built, *yes looks like*" in later["build"])
+c("the assembly is written from the parts that came", "from the parts that came" in later["build"])
+c("the parts table is the one the script reads", "Part │ Kind │" in later["build"] and "check-device.py" in later["build"])
+c("the review runs the check, and adds up again", "check-device.py" in later["review"] and "[does not add up]" in later["review"])
+c("each tag of the body has a grade", all(g in ("blocking", "warning") for g in re.findall(r"^\| `\[[^|]*\| .* \| (\w+) \|$", later["review"], re.M)) and later["review"].count("| blocking |") >= 4)
+c("the person's hands run it, untold", "without saying first what should have happened" in later["qa"])
+c("what exists is looked up and not remembered", "from a page that was opened" in later["research"])
 de.name = "modes of"
 de.done()

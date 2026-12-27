@@ -1,6 +1,6 @@
 ---
 name: research
-description: Takes a user research study from the decision it serves to its report - chooses the methods from a written pool, writes the interview guide, observation sheet or survey, sorts the notes you bring back into what was seen and what it means, and builds a report. Triggers - "/product:research", "plan user research", "which research method", "write an interview guide", "make sense of these notes", "리서치 설계해줘", "어떤 조사 방법이 맞아", "인터뷰 질문지 만들어줘", "설문 만들어줘", "인터뷰 정리해줘", "리서치 보고서".
+description: Takes a user research study from the decision it serves to its report - chooses the methods from a written pool, writes the interview guide, observation sheet or survey, sorts your notes into what was seen and what it means, builds a report. For a device, looks up what exists. Triggers - "/product:research", "plan user research", "which research method", "write an interview guide", "make sense of these notes", "리서치 설계해줘", "어떤 조사 방법이 맞아", "인터뷰 질문지 만들어줘", "설문 만들어줘", "인터뷰 정리해줘", "비슷한 제품 찾아줘".
 allowed-tools: AskUserQuestion, Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
 ---
 
@@ -31,6 +31,7 @@ allowed-tools: AskUserQuestion, Read, Write, Edit, Bash, Glob, Grep, WebSearch, 
 - Something is known to go wrong and nobody knows why
 - A guide, a sheet or a survey is needed, or notes have come back and nobody has read them together
 - A spec is about to rest on a guess about its users
+- A device is about to be sketched, and nobody has looked at what does its job already
 
 ## When NOT to invoke
 

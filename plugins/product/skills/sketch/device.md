@@ -1,6 +1,6 @@
 # Sketch a body
 
-For `physical` and `both`. Takes the place of *Today's screen*, *The shape* and *Drawing in text*. What a recommendation rests on stays. Load the criteria with `--physical` as well. **Unlike a screen's, this sketch is written down**, on a go, since weeks may lie before the next step.
+For `physical` and `both`. Takes the place of *Today's screen*, *The shape* and *Drawing in text*. What a recommendation rests on stays. Load the criteria with `--only-physical`. **Unlike a screen's, this sketch is written down**, on a go, since weeks may lie before the next step.
 
 **A sketch is for having ideas, not for measuring one.** Many, rough, quickly, and each a different thought. Settles the idea and the role of each control. Not here: sizes, front-side-top drawings, sections, parts, how strong a light, material. Those are `/product:design`.
 
@@ -24,11 +24,13 @@ Say which one or two you would go on with and why. The person picks, mixes, or s
 
 The one or two that were picked, larger, two or three sketches each: at rest, at the moment that matters, in use with the hand. Still rough. Here **each control gets one role**, taken from a device people know, which is named: what it does, what shows that before it is touched, what happens when it is pressed by mistake. A second role is a control more: ask whether it can go to the app, or go. What the person asked for stands above this rule; say what somebody would run into.
 
-They go on the same page, above the first ones, which stay.
+They go on the same page, above the first ones, which stay (`part` in `rough.py`).
+
+**Play the idea through once, a whole day of it**: started, answered, put back, forgotten, turned on again. Where the picture never said what happens, that is a choice: show it beside the go, with your recommendation and what it costs. If the idea breaks a limit that was given, say which one gives way.
 
 ## 4. Write
 
-Show `sketch.md` whole and ask for a go.
+The page of pictures is how ideas are shown, and needs no go. `sketch.md` does: show it whole and ask.
 
 ```
 # {device}: sketch
@@ -39,7 +41,7 @@ Mode · date
 ## Controls      control │ role │ known from │ shown by │ pressed by mistake
 ## References    product │ what is taken │ link
 ## For later     wishes about material and colour, in the person's words
-## Unknown       what could stop this, the largest first
+## Unknown       what could stop this, the largest first; what it has to notice by itself (turned, lifted, somebody there), since that needs a part
 ## Next          the skill that takes the largest unknown: /product:prototype
 ```
 

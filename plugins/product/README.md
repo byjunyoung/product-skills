@@ -2,7 +2,7 @@
 
 ## What it is
 
-One plugin (an add-on for Claude Code) for the work around the code, with its skills (commands you ask Claude to run) named for the stages of the work. The product can be a screen, a device, or a device with its app: `meta.mode`, worked out from the request unless it is set. It is opinionated and public: the author's way of working and judging a screen is the default, so it runs with no setup, and another team changes it with an override file (a short file listing what differs).
+One plugin (an add-on for Claude Code) for the work around the code, with its skills (commands you ask Claude to run) named for the stages of the work. The product can be a screen, a device, or a device and an app used together: `meta.mode`, worked out from the request unless it is set. It is opinionated and public: the author's way of working and judging a screen is the default, so it runs with no setup, and another team changes it with an override file (a short file listing what differs).
 
 Install it by typing this to Claude Code:
 

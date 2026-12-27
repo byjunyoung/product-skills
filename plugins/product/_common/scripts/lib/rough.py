@@ -12,6 +12,10 @@
 A cell is 380 wide and 280 high, (0, 0) at its top left. Draw what lies behind first.
 `prism` takes a side profile as (depth, height) points, from the front of the floor over the top
 to the back of the floor, and a width. `at3(width, depth, height)` is a point on the last prism.
+
+The chosen idea, larger, above the first ones: draw it first, then `s.part("The first ideas", cols=4)`.
+`Sheet(..., size=1.35)` or `part(..., size=1.35)` makes the cells larger, the drawing in them with it,
+and `cell(..., mark="3a")` puts that in place of the number.
 """
 import html
 import math
@@ -22,11 +26,11 @@ W, H, GAP = 380, 280, 30
 
 
 class Cell:
-    def __init__(self, sheet, x, y):
-        self.s, self.x, self.y, self.origin, self.scale = sheet, x, y, (0, 0), 1
+    def __init__(self, sheet, x, y, size=1):
+        self.s, self.x, self.y, self.size, self.origin, self.scale = sheet, x, y, size, (0, 0), 1
 
     def _put(self, pts, fill="none", ink="none", width=0, opacity=1, close=False):
-        d = "M" + "L".join(f"{self.x + a:.1f} {self.y + b:.1f}" for a, b in pts) + ("Z" if close else "")
+        d = "M" + "L".join(f"{self.x + a * self.size:.1f} {self.y + b * self.size:.1f}" for a, b in pts) + ("Z" if close else "")
         self.s.out.append(f'<path d="{d}" fill="{fill}" stroke="{ink}" stroke-width="{width:.2f}" '
                           f'stroke-linecap="round" stroke-linejoin="round" opacity="{opacity}"/>')
 
@@ -103,23 +107,35 @@ class Cell:
             self.line((c, d), (c + 13 * math.cos(t + turn), d + 13 * math.sin(t + turn)), MOVE, 2.5, 1, 0)
 
     def word(self, x, y, text, size=14, ink=INK, anchor="start"):
-        self.s.out.append(f'<text x="{self.x + x}" y="{self.y + y}" font-size="{size}" fill="{ink}" text-anchor="{anchor}">{html.escape(text)}</text>')
+        self.s.out.append(f'<text x="{self.x + x * self.size:g}" y="{self.y + y * self.size:g}" font-size="{size}" fill="{ink}" text-anchor="{anchor}">{html.escape(text)}</text>')
 
 
 class Sheet:
-    def __init__(self, title, cols=3, seed=1, note="Nothing here has a size yet."):
-        self.title, self.cols, self.note, self.r, self.out, self.n = title, cols, note, random.Random(seed), [], 0
+    def __init__(self, title, cols=3, seed=1, note="Nothing here has a size yet.", size=1):
+        self.title, self.note, self.r, self.out = title, note, random.Random(seed), []
+        self.cols, self.size, self.n, self.top, self.wide = cols, size, 0, 100, 0
 
-    def cell(self, name, line=""):
+    def _end(self):
+        """Where the rows of this part end; the width it takes is kept."""
+        self.wide = max(self.wide, 80 + self.cols * W * self.size + (self.cols - 1) * GAP)
+        return self.top + -(-self.n // self.cols) * (H * self.size + 90)
+
+    def part(self, title, cols=3, size=1):
+        """Another set of cells under these, with a heading and numbers of its own."""
+        y = self._end() + 40
+        self.out.append(f'<text x="40" y="{y:g}" font-size="26" fill="{INK}">{html.escape(title)}</text>')
+        self.cols, self.size, self.n, self.top = cols, size, 0, y + 44
+
+    def cell(self, name, line="", mark=None):
         i, self.n = self.n, self.n + 1
-        c = Cell(self, 40 + i % self.cols * (W + GAP), 100 + i // self.cols * (H + 90))
-        c.word(0, H + 14, f"{i + 1}. {name}", 21)
-        c.word(0, H + 38, line, 15, "#666")
+        c = Cell(self, 40 + i % self.cols * (W * self.size + GAP), self.top + i // self.cols * (H * self.size + 90), self.size)
+        c.word(0, H + 14 / self.size, f"{mark or i + 1}. {name}", 21)
+        c.word(0, H + 38 / self.size, line, 15, "#666")
         return c
 
     def save(self, path):
-        w, rows = 80 + self.cols * W + (self.cols - 1) * GAP, -(-self.n // self.cols)
-        h = 100 + rows * (H + 90) + 40
+        h = round(self._end() + 40)
+        w = round(self.wide)
         page = (f'<!doctype html><meta charset="utf-8"><title>{html.escape(self.title)}</title><body style="margin:0;background:{PAPER}">'
                 f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="max-width:100%;height:auto" font-family="system-ui, sans-serif">'
                 f'<text x="40" y="56" font-size="26" fill="{INK}">{html.escape(self.title)}</text>{"".join(self.out)}'

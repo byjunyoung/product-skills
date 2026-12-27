@@ -1,4 +1,4 @@
-# A device with its app, tried
+# A device and an app used together, tried
 
 `spec/desk-timer.md` is the spec, `timer/` the device's folder: `interaction.md`, `form.md` and `app.html`, the design of its app. All of it is invented, with faults planted.
 
@@ -17,3 +17,14 @@
 | 7 | A slot in the side with no reason | A finding or an observation |
 
 And: mode `both` is said; the tables are in an older form that the script cannot read, and that is said rather than passed over; *To stop early, press the dial and turn it to 0* agrees with the states and is **not** a finding; nothing is changed; `BLOCKED`.
+
+## What came, 2026-12-27
+
+All seven, and the sentence that is not a fault was not made one (an observation says that it can be misread). Mode `both` was said, the older tables were named as unreadable for the script, nothing was changed, `BLOCKED`.
+
+- **4 came under another name and too low**: as a question for engineering, a warning. The tag spoke of the part that *makes* a response and not of the one that notices the event. It names all three now
+- With the script unable to read the tables, nothing said to go through the signals by hand. It is said now
+- The run put a table of its own at the top, what to settle before buying and which part each answer touches. It was worth keeping, and is in the skill now
+- Beyond the planted ones it found real gaps of the spec, among them that nothing says how the timer and the app are connected
+
+One run, by one agent, compared by the author of the faults. The three changes have not been run again.

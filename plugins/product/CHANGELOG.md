@@ -3,11 +3,11 @@
 ## 2.0.0 — 2026-12-27
 
 - **Two commands have a new name.** `/product:wireframe` is now `/product:sketch`, and `/product:code` is now `/product:build`. Both words had come to mean screens only. The old commands are gone; what they did is unchanged
-- **A device goes through the same skills as a screen**, and so does a device with its app. There is no new command. Each skill works out the mode, `digital`, `physical` or `both`, says it, and for a body reads one more document beside it. `meta.mode` fixes it, and `physical.dir` and `physical.maker` say where a device's files go and what makes its 3D model. For screens nothing more is read
+- **A device goes through the same skills as a screen**, and so does a product where a device and an app are used together. There is no new command. Each skill works out the mode, `digital`, `physical` or `both`, says it, and for a body reads one more document beside it. `meta.mode` fixes it, and `physical.dir` and `physical.maker` say where a device's files go and what makes its 3D model. For screens nothing more is read
 - `sketch` draws five to eight rough ideas where each would live, without sizes. The first version drew three views to scale, which is not what a sketch is for; that moved to `design`
 - `prototype` tries the largest unknown with nothing bought. `build` lists the parts, writes the assembly from those that came, and the program. `qa` is run by the person's hands. `review` holds each signal against its parts, by a script, and the body against its app. `research` looks up what exists, and `prd` and `task` carry a body's limits and the levels of its build
 - **`/product:design` settles interaction, on screens too**: what sets something off, how long the answer takes, what can break it off, and what happens without sound or movement
-- Blind trials on two invented devices showed no gain over Claude alone when it was given a full brief. What this adds is a choice at each step and files to come back to; whether that helps has been tried once and not measured
+- Blind trials on two invented devices showed no gain over Claude alone when it was given a full brief. What this adds is a choice at each step and files to come back to; each step was tried once at most, and `qa`, `research` and `task` on a device not yet
 
 ## 1.3.0 — 2026-12-27
 

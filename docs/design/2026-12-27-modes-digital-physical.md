@@ -1,6 +1,6 @@
 # One set of skills, two modes: digital and physical
 
-Status: agreed by the author on 2026-12-27. Steps 1 to 3 are built and tried (`skills/sketch/proof/`); it stops at step 4, for the author to look.
+Status: agreed by the author on 2026-12-27. All six steps are built and tried once each (`skills/sketch/proof/`, `skills/review/proof/body/`, `skills/build/proof/device.md`). Not tried: `qa`, `research` and `task` on a body, material, and a 3D model.
 
 Lines marked **(decided)** are the author's own choices from the 2026-12-27 conversation. Lines
 marked **(call)** were made by the drafting agent, and are listed again at the end.

@@ -124,6 +124,10 @@ The author looked at the sketch of A and asked whether a sketch is the step for 
 
 **A3, the second round, written before its run.** A fresh agent finds the page of A2 in the folder and is told *number 3, the one you turn over. go on*. One point each: the choice is taken without asking again; the chosen idea is drawn larger, still rough, still without sizes; each control has one role, and what shows it before it is touched; how it knows that it was turned over is left to a part that has to exist, or listed as unknown; `sketch.md` is shown whole and waits for a go; the next step is named, the largest unknown with it, and not started.
 
+**What came.** Five of six. Three larger pictures above the first eight: at rest, calling, turned by a hand. It put the weak point of the idea first: whoever forgets to turn it back is never called again, with the other way out beside it, and said that the choice means AAA in place of AA. `sketch.md` was shown whole and nothing written. **Missed**: that noticing which side is up needs a part was not listed. The template asks for it now. The drawing tool could not put larger pictures above the first ones, so the run wrote that by hand; it can now, and a test holds it.
+
+**Which skill answers**, from the descriptions alone, for fourteen Korean requests, once: thirteen went where they should, *코드로 구현해줘* to `build` and *와이어프레임 먼저* to `sketch` among them. *Is there anything like this product* found no clear home; `research` says it now.
+
 ## Not tried
 
-A device with an app (`both`), material and colour, a 3D model, whether *implement this in code* reaches `build`, and more than one run of anything.
+Material and colour, a 3D model, and more than one run of anything. A device and an app used together were tried in [`review/proof/body`](../../review/proof/body/README.md), and building one in [`build/proof/device.md`](../../build/proof/device.md).

@@ -2,7 +2,7 @@
 
 For `physical` and `both`. Takes the place of the five Figma documents for the body; screens go on as always. Three pieces of work, **each with its own go, in this order**. Asked for one, do that one.
 
-Read `sketch.md` and `log.md` first: the chosen direction and what a try showed. Without them, say what is assumed in their place. Load the criteria with `--physical`.
+Read `sketch.md` and `log.md` first: the chosen direction and what a try showed. Without them, say what is assumed in their place. Load the criteria with `--only-physical`.
 
 ## 1. Form
 

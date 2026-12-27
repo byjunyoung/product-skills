@@ -36,7 +36,19 @@ c("words are escaped", "A &lt;lamp&gt;" in a and "a &amp; b" in a)
 c("two columns and two rows", w == 870 and h == 880)
 xy = [(float(x), float(y)) for p in re.findall(r' d="M([^"]*?)Z?"', a) for x, y in (q.split() for q in p.split("L"))]
 c("everything is on the page", xy and all(0 <= x <= w and 0 <= y <= h for x, y in xy))
+s = Sheet("Closer", cols=3, size=1.35)
+for m in ("3a", "3b", "3c"):
+    s.cell("Turn", mark=m).prism([(0, 0), (0, 10), (70, 10), (70, 0)], 130, at=(60, 200))
+s.part("The first ideas", cols=4)
+for i in range(8):
+    s.cell(f"Idea {i}").around([(5, 5), (375, 5), (375, 275), (5, 275)])
+with tempfile.TemporaryDirectory() as d:
+    w, h = s.save(f"{d}/c.html"); two = Path(d, "c.html").read_text(encoding="utf-8")
+at = lambda word: float(re.search(rf'y="([\d.]+)"[^>]*>{re.escape(word)}<', two)[1])
+c("the chosen one stands above the first ones, with marks of its own", at("3a. Turn") < at("The first ideas") < at("1. Idea 0") < at("8. Idea 7") < h)
+xy = [(float(x), float(y)) for p in re.findall(r' d="M([^"]*?)Z?"', two) for x, y in (q.split() for q in p.split("L"))]
+c("both parts stay on the page", all(0 <= x <= w and 0 <= y <= h for x, y in xy))
 c("a narrow window shows all of it", "max-width:100%" in a)
 c("it says that nothing has a size", "Nothing here has a size yet." in a)
-print("\n".join("FAILED " + x for x in bad) or "rough sketches: 6 checks pass")
+print("\n".join("FAILED " + x for x in bad) or "rough sketches: 8 checks pass")
 sys.exit(bool(bad))

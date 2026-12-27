@@ -4,7 +4,7 @@
 
 [한국어](README.ko.md) · **English**
 
-One plugin for designers and PMs. It covers the work around the code: writing down what to build, drawing it, reviewing the two together, making it run, and checking what shipped. The product can be a screen, a device, or a device with its app. It works with Figma if you have it, and without it if you do not.
+One plugin for designers and PMs. It covers the work around the code: writing down what to build, drawing it, reviewing the two together, making it run, and checking what shipped. The product can be a screen, a device, or a device and an app used together. It works with Figma if you have it, and without it if you do not.
 
 It is opinionated. The way one designer works and judges a screen is the default, so it runs the moment it is installed. What differs in your team goes into one short settings file.
 
@@ -86,7 +86,7 @@ You can start anywhere. With no spec, `review` says that it read none and review
 
 ### A device, as well as a screen
 
-A product you hold goes through the same skills. Each one works out from your request, your spec or the folder whether it is a screen, a device, or a device with its app, and says which. To fix it, set `meta.mode` to `digital`, `physical` or `both`.
+A product you hold goes through the same skills. Each one works out from your request, your spec or the folder whether it is a screen, a device, or the two used together, and says which. To fix it, set `meta.mode` to `digital`, `physical` or `both`.
 
 ```
 1  prd         what must hold         size, budget, who uses it where
@@ -148,7 +148,7 @@ Hand it a spec, a design or both. It looks for the one you did not hand over, an
 
 <img src=".github/lint-catches.png" alt="Mistakes on a Figma page that are hard to see at a distance and that the rules track reports" width="100%">
 
-**A device.** Its files are the design. Each light, sound or movement must have something that notices the event, something that shows it and something that powers it, and a script checks that. The sizes, hours and money are added up again. With an app beside it, one event told two ways, or by nobody, is a finding.
+**A device.** Its files are the design. Each light, sound or movement must have something that notices the event, something that shows it and something that powers it, and a script checks that. The sizes, hours and money are added up again. Where a device and an app are used together, one event told two ways, or by nobody, is a finding.
 
 **Usability.** Each screen is judged by the criteria in [`plugins/product/criteria`](plugins/product/criteria/README.md): the author's own decisions first, most of them begun as a correction to a real design, then well-known principles. A finding names its criterion, what was seen, the fix to decide on, and what happens if nothing is done. No criterion, no finding.
 
@@ -177,6 +177,7 @@ What a script does is held by tests, which run on every change. What an agent ju
 | `whats-new` | A notice of five changes, one with no screen to record | [`whats-new/proof`](plugins/product/skills/whats-new/proof/README.md) |
 | `prototype`, `qa` | A build with planted faults, and a prototype | [`qa/proof`](plugins/product/skills/qa/proof/README.md) |
 | `sketch`, `design`, `prototype` | A desk light, from one sentence to its form | [`sketch/proof`](plugins/product/skills/sketch/proof/README.md) |
+| `review`, `build` | A timer and an app used together, with seven planted problems, and a plan for building the light on a small budget | [`review/proof/body`](plugins/product/skills/review/proof/body/README.md), [`build/proof`](plugins/product/skills/build/proof/device.md) |
 | `slides` | Five slides from this README, on a template Figma offers | [`slides/proof`](plugins/product/skills/slides/proof/README.md) |
 
 They are small, and set up by the author. Each says what went wrong as well. For devices, blind trials found no measurable gain over Claude alone on a full brief. What the steps add is that you choose on the way and can pick the work up later.

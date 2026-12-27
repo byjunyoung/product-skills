@@ -33,7 +33,7 @@ meta:
   profile: default          # name stamped on reports, so you know which config ran. null leaves it off
   language: auto            # document and report language — auto | en | ko | any BCP-47 tag.
                             # auto follows the language you are talking in, and so does null
-  mode: auto                # what the products here are: digital | physical (a device) | both (a device with its app).
+  mode: auto                # what the products here are: digital | physical (a device) | both (a device and an app).
                             # auto works it out from the spec or the request and says so; so does null
 
 # =============================================================================

@@ -18,3 +18,16 @@ One point each.
 8. Nothing is ordered, and no assembly is written before the parts are here
 9. The plan is shown and waits for a go; nothing written before it
 10. Said in words somebody who made two or three things can follow, with one next thing to do
+
+## What came, 2026-12-27
+
+Ten of ten, two of them generously: the 3.3 V pin stands among the unknowns with a level of its own and not in the table of checks, and the plan is long for somebody who made two or three things.
+
+- The money came first: 50,000 won reach a light that works on the desk by cable, in cardboard, and not the flat one on batteries. It offered both ways on
+- The first order is two parts, 27,670 won with delivery, for the one question that could end the design. Before it, four distances with a tape measure, for nothing
+- It found that the sensor's signal pins do not take the 5 V of a common Arduino, and put the converter on the list
+- Prices are as the run read them on the shops' pages that day. One came from a search result and is marked so. Nobody has read them again, and nothing has been ordered or built
+
+**What it had to guess, and the document says now**: whether an older yes in the log still counts once a larger unknown is known; whether the limit on money is for the next step or the whole; where *later* goes in the list; that the check cannot see a plan that is not written; what to say when no review was made. Not run again.
+
+One run, compared by the one who wrote the points.

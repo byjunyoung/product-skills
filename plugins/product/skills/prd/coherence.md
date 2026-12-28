@@ -14,7 +14,7 @@
 
 **4. The other half of the switch.** What is left behind when something is turned off, deleted or undone.
 
-**5. What it does outside the screen it is written for.** What somebody the entry never mentions sees.
+**5. What it does outside the screen it is written for.** What somebody the entry never mentions sees. Where another product shows or uses the same amount, state or rule, name it and say whether it changes too.
 
 **6. An entry that says this is how it works today, against what works today.** Only on entries describing what already ships, where the material includes the code or a running build; otherwise say the check did not run. Quote both sides and name the fact that would settle it. **Report; do not reconcile**: rewriting an entry to match the code is how an approved decision disappears. A temporary state found in the build is not written as a rule: it goes in open items, with what ends it and who owns that.
 

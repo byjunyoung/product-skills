@@ -102,6 +102,7 @@ A call marked `(unverified)` in a person's own adapter has not been run yet. The
 - **Never invent a mapping.** A project, a priority or a person the settings do not map is never guessed at; `sync` skips the row and reports it
 - **Every write is previewed and waits for a go**, a file in `./tasks` included. Read back afterwards
 - **A task names, with its scope, every task it can only be finished after**, found by going through its done conditions one by one. What is said to be able to start now agrees with that
+- **A changed requirement goes into the spec first**, where there is one, by `/product:prd`, and then into the task. With a spec, the task never holds the only copy of a decision
 - **Finished work stays finished.** More work on a closed task is a new task that links to it. `task.done_statuses` says which statuses count as finished
 
 ### Titles, and the sentences under them

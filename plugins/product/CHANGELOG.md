@@ -1,5 +1,11 @@
 # product
 
+## 2.0.1 — 2026-12-28
+
+- **What you say to start a skill now stands near the front of its description.** Where many skills are installed, the list Claude reads cuts each description after some two hundred characters, and the Korean phrases stood behind that. The descriptions are shorter, with the same phrases in another order. No command and no setting changed
+- `/product:review` may load the Figma skill it tells itself to load without asking first, and `/product:worklog` no longer calls itself by its old name
+- The checks no longer read the settings of the computer they run on
+
 ## 2.0.0 — 2026-12-27
 
 - **Two commands have a new name.** `/product:wireframe` is now `/product:sketch`, and `/product:code` is now `/product:build`. Both words had come to mean screens only. The old commands are gone; what they did is unchanged

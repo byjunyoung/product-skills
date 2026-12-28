@@ -1,6 +1,6 @@
 ---
 name: sketch
-description: Agrees a direction before anything is designed, one decision at a time, each with a recommendation - how a screen should look and work, in text, or for a device a page of rough ideas, the chosen one and the role of each control. Triggers - "/product:sketch", "sketch this first", "wireframe this", "what would this screen look like", "sketch this device", "와이어프레임 먼저", "스케치부터 해줘", "방향부터 맞추자", "이 기기 스케치해줘", "버튼 역할 정해줘".
+description: Agrees how a screen should look and work, or a device's direction, one decision at a time, before design. Triggers - "/product:sketch", "와이어프레임 먼저", "스케치부터 해줘", "방향부터 맞추자", "이 기기 스케치해줘", "버튼 역할 정해줘", "sketch this first", "wireframe this", "what would this screen look like", "sketch this device".
 allowed-tools: AskUserQuestion, Bash, Read, Write, Edit, Glob, WebSearch, WebFetch, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_screenshot, mcp__claude_ai_Notion__notion-fetch
 ---
 

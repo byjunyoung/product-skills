@@ -1,6 +1,6 @@
 ---
 name: build
-description: Puts a design into the product's own code as a branch and a pull request, the screen and, where the server is yours, the part behind it, checked in a browser; or builds a device, from the parts to order to its program. Triggers - "/product:build", "implement this screen", "apply this design to the code", "open a pull request for this design", "build this feature with its server", "plan the parts for this device", "시안 코드에 반영해줘", "코드로 구현해줘", "서버까지 만들어줘", "부품 목록 뽑아줘", "조립 순서 써줘".
+description: Puts a design into the product's code as a pull request, server included where it is yours; or builds a device. Triggers - "/product:build", "시안 코드에 반영해줘", "코드로 구현해줘", "서버까지 만들어줘", "부품 목록 뽑아줘", "조립 순서 써줘", "implement this screen", "apply this design to the code", "open a pull request for this design", "build this feature with its server", "plan the parts for this device".
 allowed-tools: AskUserQuestion, Bash, Read, Write, Edit, Glob, Grep, Skill, WebSearch, WebFetch, mcp__plugin_figma_figma__get_design_context, mcp__plugin_figma_figma__get_screenshot, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_variable_defs, mcp__plugin_figma_figma__create_session, mcp__plugin_figma_figma__use_figma, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__browser_batch, mcp__claude-in-chrome__javascript_tool, mcp__claude-in-chrome__read_console_messages
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: design
-description: Draws and changes screens in Figma or an HTML file - states, a tidied page, arrows, token colours, repairs, how things move and answer - and a device's form in 3D, signals and material, behind a preview and a go. Triggers - "/product:design", "draw this screen", "tidy this page", "connect these screens", "fix what the review found", "화면 그려줘", "페이지 정리해줘", "화살표 그려줘", "색을 토큰으로 연결해줘", "검토에서 나온 거 고쳐줘", "인터랙션 디자인해줘", "외형 디자인해줘".
+description: Draws, tidies and repairs screens in Figma or HTML, with arrows, tokens and interaction; and a device's form. Triggers - "/product:design", "화면 그려줘", "페이지 정리해줘", "화살표 그려줘", "색을 토큰으로 연결해줘", "검토에서 나온 거 고쳐줘", "인터랙션 디자인해줘", "외형 디자인해줘", "draw this screen", "tidy this page", "connect these screens", "fix what the review found".
 allowed-tools: AskUserQuestion, Bash, Read, Write, Edit, Skill, mcp__plugin_figma_figma__create_session, mcp__plugin_figma_figma__use_figma, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_screenshot, mcp__plugin_figma_figma__search_design_system, mcp__plugin_figma_figma__whoami, mcp__claude_ai_Notion__notion-fetch, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__javascript_tool
 ---
 

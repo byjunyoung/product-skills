@@ -1,6 +1,6 @@
 ---
 name: task
-description: Turns a request, a thread or a review finding into a task, writes down what has to be true for it to be finished, files it as a ticket where engineering works, and keeps the two lists in step. Triggers - "/product:task", "draft a task from this thread", "file this task as a ticket", "write the done conditions", "reconcile the tasks", "일감 초안 잡아줘", "이 스레드로 일감 만들어줘", "완료 조건 써줘", "일감 등록해줘", "티켓 갱신해줘", "일감 동기화해줘".
+description: Turns a request or a finding into a task with done conditions, files it as a ticket, keeps lists in step. Triggers - "/product:task", "일감 초안 잡아줘", "일감 등록해줘", "완료 조건 써줘", "이 스레드로 일감 만들어줘", "티켓 갱신해줘", "일감 동기화해줘", "draft a task from this thread", "file this task as a ticket", "write the done conditions", "reconcile the tasks".
 allowed-tools: Agent, AskUserQuestion, Read, Write, Edit, Bash, mcp__claude_ai_Notion__notion-fetch, mcp__claude_ai_Notion__notion-search, mcp__claude_ai_Notion__notion-create-pages, mcp__claude_ai_Notion__notion-update-page, mcp__claude_ai_Notion__notion-query-data-sources, mcp__claude_ai_Notion__notion-get-users, mcp__claude_ai_Slack__slack_read_thread, mcp__claude_ai_Slack__slack_read_channel, mcp__plugin_figma_figma__get_metadata
 ---
 

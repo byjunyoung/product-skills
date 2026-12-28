@@ -1,10 +1,10 @@
 ---
 name: worklog
-description: Writes a day's work log as one local file from your tasks, calendar and chat, or turns a period of those logs into accomplishment statements for a self-review or CV. Triggers - "/product:worklog", "write today's work log", "fill in the days I missed", "turn last month's logs into highlights", "what did I accomplish this quarter", "일지 써줘", "업무 일지 작성", "빠진 날 채워줘", "성과 정리해줘", "이번 분기 뭐 했는지 정리", "이력서용으로 뽑아줘".
+description: Writes a day's work log from tasks, calendar and chat, or turns logs into accomplishments for a review or CV. Triggers - "/product:worklog", "일지 써줘", "업무 일지 작성", "성과 정리해줘", "빠진 날 채워줘", "이번 분기 뭐 했는지 정리", "이력서용으로 뽑아줘", "write today's work log", "fill in the days I missed", "turn last month's logs into highlights", "what did I accomplish this quarter".
 allowed-tools: AskUserQuestion, Read, Write, Edit, Bash, Glob, Grep, mcp__claude_ai_Notion__notion-fetch, mcp__claude_ai_Notion__notion-query-data-sources, mcp__claude_ai_Notion__notion-search, mcp__claude_ai_Notion__notion-get-users, mcp__claude_ai_Slack__slack_read_channel, mcp__claude_ai_Slack__slack_read_thread, mcp__claude_ai_Slack__slack_search_public_and_private, mcp__claude_ai_Slack__slack_read_user_profile, mcp__claude_ai_Google_Calendar__list_events
 ---
 
-# log — one day, one file; and a period of them, summed up
+# product:worklog — one day, one file; and a period of them, summed up
 
 **Part of a plugin.** The scripts this skill runs ship beside it under `${CLAUDE_PLUGIN_ROOT}`. If that path does not resolve, this file was installed on its own: stop and say the whole plugin is needed, rather than improvising what the scripts do.
 

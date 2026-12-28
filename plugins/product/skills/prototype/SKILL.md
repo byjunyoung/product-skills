@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Makes one page you can press and type into, where input, checks, saving and errors really work, from a design, pictures or a spec entry, and proves it in a browser. For a device, tries its largest unknown with nothing bought. Triggers - "/product:prototype", "make a working prototype", "make this design clickable", "let me try this flow", "프로토타입 만들어줘", "시제품 만들어줘", "실제로 눌러보게 해줘", "클릭되게 만들어줘", "사기 전에 시험해보자".
+description: Makes one working page to press and type into, from a design or a spec; or tries a device's largest unknown. Triggers - "/product:prototype", "프로토타입 만들어줘", "시제품 만들어줘", "실제로 눌러보게 해줘", "클릭되게 만들어줘", "사기 전에 시험해보자", "make a working prototype", "make this design clickable", "let me try this flow".
 allowed-tools: AskUserQuestion, Bash, Read, Write, Edit, Glob, Grep, Skill, mcp__plugin_figma_figma__get_design_context, mcp__plugin_figma_figma__get_screenshot, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_variable_defs, mcp__plugin_figma_figma__create_session, mcp__plugin_figma_figma__use_figma, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__browser_batch, mcp__claude-in-chrome__javascript_tool, mcp__claude-in-chrome__read_console_messages
 ---
 

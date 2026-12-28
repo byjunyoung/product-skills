@@ -1,5 +1,9 @@
 # product
 
+## 2.0.3 — 2026-12-28
+
+- **`/product:prd` and `/product:review` ask what happens when a role or a setting changes while somebody is in the middle of something**: what becomes of what they had open, and what they see next. On an invented spec with that gap in it, two of three readers had met it only in part; with the question both of two named it. The run is in `skills/prd/proof/run-2026-12-28.md`
+
 ## 2.0.2 — 2026-12-28
 
 - **`/product:task` puts a changed requirement into the spec first**, where there is one, and then into the task. Written into the task alone, the decision had one copy, in a place the spec's readers do not look

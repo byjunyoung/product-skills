@@ -12,7 +12,7 @@
 
 **3. A number with no rule around it.** What resets it, the boundary, the unit.
 
-**4. The other half of the switch.** What is left behind when something is turned off, deleted or undone.
+**4. The other half of the switch.** What is left behind when something is turned off, deleted or undone. When a role or a setting changes while somebody is in the middle of something: what becomes of what they had open, and what they see next.
 
 **5. What it does outside the screen it is written for.** What somebody the entry never mentions sees. Where another product shows or uses the same amount, state or rule, name it and say whether it changes too.
 

@@ -1,5 +1,11 @@
 # product
 
+## 2.0.2 — 2026-12-28
+
+- **`/product:task` puts a changed requirement into the spec first**, where there is one, and then into the task. Written into the task alone, the decision had one copy, in a place the spec's readers do not look
+- `/product:prd` and `/product:review` ask, for a changed entry, which other product shows or uses the same amount, state or rule, and whether it changes too
+- Neither has been tried in a recorded run yet
+
 ## 2.0.1 — 2026-12-28
 
 - **What you say to start a skill now stands near the front of its description.** Where many skills are installed, the list Claude reads cuts each description after some two hundred characters, and the Korean phrases stood behind that. The descriptions are shorter, with the same phrases in another order. No command and no setting changed

@@ -6,10 +6,10 @@ Every skill finishes its work with files in the project's folder and nothing con
 
 | Connection | Skills | With it | Without it |
 |---|---|---|---|
-| **Claude in Chrome** (`claude-in-chrome`) | `design` `review` `prototype` `build` `qa` `slides` `whats-new` | Claude opens the page, presses it, measures it and takes the pictures | *No browser connected*, below |
+| **Claude in Chrome** (`claude-in-chrome`) | `design` `review` `prototype` `build` `qa` `slides` `whats-new` `manual` | Claude opens the page, presses it, measures it and takes the pictures | *No browser connected*, below |
 | **Figma** (`figma`) | `design` `review` `prototype` `build` `qa` `slides` `sketch` `prd` `task` | Designs are read and drawn where the team keeps them | An HTML file, or pictures: `design-source.md` |
-| **Notion** (`Notion`) | `prd` `task` `review` `design` `sketch` `qa` `worklog` `whats-new` | Specs, tasks and what's new are kept in Notion | Markdown files in the folder |
-| **Slack** (`Slack`) | `prd` `task` `qa` `worklog` `whats-new` | A thread is read from its link; the log has the day's messages | The thread is pasted. The log says chat was not read |
+| **Notion** (`Notion`) | `prd` `task` `review` `design` `sketch` `qa` `worklog` `whats-new` `manual` | Specs, tasks and what's new are kept in Notion | Markdown files in the folder |
+| **Slack** (`Slack`) | `prd` `task` `qa` `worklog` `whats-new` `manual` | A thread is read from its link; the log has the day's messages | The thread is pasted. The log says chat was not read |
 | **Google Calendar** (`Google_Calendar`) | `worklog` | The log has the day's meetings | The log says the calendar was not read |
 | **The `gh` command** (`gh`) | `task` `build` `prototype` `review` `qa` `worklog` `whats-new` | Tasks become issues; a pull request is opened | Tasks stay files. The branch is there, and the text of the pull request beside it |
 | **3D Builds**, by the Artifacts connection (`claude-artifacts`) | `design`, for a device | A model in the browser that turns and moves, kept on the person's claude.ai account after they said yes | An installed CAD skill, else a drawing to scale |

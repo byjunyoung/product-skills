@@ -63,6 +63,7 @@ flowchart LR
     task --> qa
     qa -->|defects| task
     qa --> notes["whats-new<br/>what changed,<br/>with a GIF of each"]
+    notes --> manual["manual<br/>how to use it,<br/>as it is now"]
 ```
 
 | Skill | What it does |
@@ -77,6 +78,7 @@ flowchart LR
 | `/product:build` | Puts a design into your product's code, as a pull request (a proposed change). In a project of your own it also builds the server behind the screen, the part that keeps the data. A device: the parts to buy, how it goes together, its program |
 | `/product:qa` | Checks a running build, or a device that was built, against its design and against the done conditions of its task, with evidence for every line |
 | `/product:whats-new` | A short release note: tells the people a release reaches what changed: where, for whom, what they have to do, and a GIF of the real screen for every change |
+| `/product:manual` | The user manual: a page for each menu, with the steps and a GIF of every task. After a release, only the pages it made wrong are changed |
 | `/product:slides` | Makes a presentation from a document or numbers, on your own template: in Figma Slides, or as an HTML file that prints to PDF |
 | `/product:worklog` | Writes one file a day of what moved and what was decided, and later turns a period of them into sentences for a self-review |
 
@@ -175,6 +177,7 @@ What a script does is held by tests, which run on every change. What an agent ju
 | `review` | A spec, a design and five tasks with 18 planted problems, no Figma | [`review/proof/together`](plugins/product/skills/review/proof/together/run-2026-12-25.md) |
 | `design`, `prototype`, `slides` | From a short spec to screens, a working page and slides, no Figma | [`design/proof`](plugins/product/skills/design/proof/without-figma.md) |
 | `whats-new` | A notice of five changes, one with no screen to record | [`whats-new/proof`](plugins/product/skills/whats-new/proof/README.md) |
+| `manual` | A manual brought up to date after a release whose notice was wrong in three places | [`manual/proof`](plugins/product/skills/manual/proof/README.md) |
 | `prototype`, `qa` | A build with planted faults, and a prototype | [`qa/proof`](plugins/product/skills/qa/proof/README.md) |
 | `sketch`, `design`, `prototype` | A desk light, from one sentence to its form | [`sketch/proof`](plugins/product/skills/sketch/proof/README.md) |
 | `review`, `build` | A timer and an app used together, with seven planted problems, and a plan for building the light on a small budget | [`review/proof/body`](plugins/product/skills/review/proof/body/README.md), [`build/proof`](plugins/product/skills/build/proof/device.md) |
@@ -200,8 +203,8 @@ The browser is the one to add first. The rest are worth it only if your work is 
 |---|---|---|---|
 | **Figma** (the `figma` plugin, from Anthropic's own marketplace) | `design` `review` `prototype` `build` `qa` `slides` `sketch` `prd` `task` | Designs are read and drawn in Figma. Drawing needs an edit seat | An HTML file in your folder, or pictures |
 | **GitHub** (the `gh` command, logged in) | `task` `build` `prototype` `review` `qa` `worklog` `whats-new` | Tasks become issues, and code becomes a pull request | Tasks stay files. You get the branch, and the text for the pull request |
-| **Notion** | `prd` `task` `review` `design` `sketch` `qa` `worklog` `whats-new` | Specs, tasks and what's new are kept there | Files in your folder |
-| **Slack** | `prd` `task` `qa` `worklog` `whats-new` | A thread is read from its link, and the log has the day's messages | You paste the thread. The log says chat was not read |
+| **Notion** | `prd` `task` `review` `design` `sketch` `qa` `worklog` `whats-new` `manual` | Specs, tasks and what's new are kept there | Files in your folder |
+| **Slack** | `prd` `task` `qa` `worklog` `whats-new` `manual` | A thread is read from its link, and the log has the day's messages | You paste the thread. The log says chat was not read |
 | **Google Calendar** | `worklog` | The log has the day's meetings | The log says the calendar was not read |
 | **3D Builds** (Claude's own 3D models, by the Artifacts connection) | `design`, for a device | A model in the browser that turns and moves. It is kept on your claude.ai account, and you are asked before the first | A CAD skill if you have one, else a drawing to scale |
 

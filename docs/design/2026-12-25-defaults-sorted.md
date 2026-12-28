@@ -293,6 +293,10 @@ Every setting of the two old plugins, `fig` and `pm`, and what became of it in `
 | `whats_new.forbidden_terms` | new | default | `["API", "server", "database", "modal", "epic", "QA", "ticket"]` | As it was, without `field`, a word people use |
 | `release.capture.dir` | `"~/Downloads/release-notes"` | retired | — | Not carried over: it served one team's channel, readers or timing |
 | `release.capture.seconds` | `[10, 17]` | retired | — | `whats_new.recording_seconds` now |
+| `manual.target` | new | default | `"markdown"` | Added 2026-12-28 with the skill |
+| `manual.dir` | new | default | `"./docs/manual"` | The folder has the name of the skill |
+| `manual.page` | new | example | `null` | A document's location |
+| `manual.recording_seconds` | new | default | `[4, 30]` | A task has more steps than a change |
 | `whats_new.recording_seconds` | new | default | `[4, 17]` | A single press needs no ten seconds |
 | `tools.frame_count_guard` | `20` | retired | — | Read only by the old `read` skill, which is not carried over |
 | `guide_source.type` | `"none"` | retired | — | Read only by the old `setup` skill, which is not carried over |

@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Loan Desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui;color:#222;display:flex;min-height:100vh}
+nav{width:200px;background:#f4f5f7;padding:20px 12px}nav b{display:block;margin:0 8px 16px}nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;font:inherit;border-radius:6px;cursor:pointer}
+nav button.on{background:#dfe5f3;font-weight:600}nav button:disabled{color:#999;cursor:default}main{flex:1;padding:28px 34px;max-width:980px}
+h1{font-size:23px;margin:0 0 16px}.bar{display:flex;gap:8px;margin-bottom:14px}input,select{font:inherit;padding:7px 9px;border:1px solid #bbb;border-radius:6px}
+.b{font:inherit;padding:7px 14px;border:1px solid #bbb;border-radius:6px;background:#fff;cursor:pointer}.b:disabled{color:#aaa;cursor:default}.p{background:#2850b8;color:#fff;border-color:#2850b8}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 8px;border-bottom:1px solid #e4e4e4}dialog{border:0;border-radius:10px;padding:24px;width:440px;box-shadow:0 10px 50px #0004}
+dialog label{display:block;margin:0 0 12px}dialog input,dialog select{width:100%}.end{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.err{color:#b3261e;font-size:13px}.hint{color:#666;font-size:13px}
+#t{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:8px;display:none}
+</style><nav><b>Loan Desk</b><button data-v="items">Items</button><button data-v="loans">Loans</button><button disabled>Reports · Coming soon</button></nav><main id="m"></main><dialog id="d"></dialog><div id="t" role="status"></div>
+<script src="release.js"></script><script>
+let v='items',branch='Harbour',q='';
+const items=[{n:'Projector A',c:'AV-001',s:'In'},{n:'Label printer',c:'OF-014',s:'Out'},{n:'Tripod',c:'AV-009',s:'In'}];
+const loans=[{i:'Label printer',w:'Daniel Whitcombe',p:'+44 7911 204 558',due:'4 Jan',b:'Harbour'},{i:'Camera bag',w:'Test Borrower 2',p:'000-0000',due:'6 Jan',b:'Harbour'}];
+const m=document.getElementById('m'),d=document.getElementById('d');
+function toast(x){t.textContent=x;t.style.display='block';clearTimeout(toast.k);toast.k=setTimeout(()=>t.style.display='none',2600)}
+function draw(){document.querySelectorAll('nav [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ if(v==='items'){const r=items.filter(x=>(x.n+x.c).toLowerCase().includes(q.toLowerCase()));
+  m.innerHTML=`<h1>Items</h1><div class="bar"><input id="q" placeholder="Name or code" value="${q}" aria-label="Search"><span style="flex:1"></span>${FEATURES.importItems?'<button class="b">Import from file</button>':''}<button class="b p" id="add">New item</button></div><table><tr><th>Name<th>Code<th>Status</tr>${r.map(x=>`<tr data-i="${items.indexOf(x)}" style="cursor:pointer"><td>${x.n}<td>${x.c}<td>${x.s}</tr>`).join('')}</table>${r.length?'':'<p>No item matches.</p>'}`;
+  document.getElementById('q').oninput=e=>{q=e.target.value;draw();const z=document.getElementById('q');z.focus();z.setSelectionRange(q.length,q.length)};
+  document.getElementById('add').onclick=()=>form();m.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>form(+x.dataset.i))}
+ else{const old=OLD_TERMINAL.includes(branch);m.innerHTML=`<h1>Loans</h1><div class="bar"><select id="br" aria-label="Branch"><option>Harbour<option>Mill Lane</select><span style="flex:1"></span><button class="b p" id="lend">Lend an item</button></div>${old?'<p class="hint">This branch has a terminal older than 3.0. Due dates cannot be changed here.</p>':''}<table><tr><th>Item<th>Borrower<th>Phone<th>Due<th></tr>${loans.map((l,i)=>l.b===branch?`<tr><td>${l.i}<td>${l.w}<td>${l.p}<td>${l.due}<td><button class="b" data-x="${i}" ${old?'disabled':''}>Extend</button> <button class="b" data-r="${i}">Take back</button></tr>`:'').join('')}</table>`;
+  br.value=branch;br.onchange=()=>{branch=br.value;draw()};document.getElementById('lend').onclick=lend;
+  m.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{loans[b.dataset.x].due='11 Jan';draw();toast('Extended by 7 days.')});
+  m.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const l=loans[b.dataset.r];ask('Take this item back?','The loan is closed and leaves this list.','Take back',()=>{loans.splice(b.dataset.r,1);draw();toast(l.i+' is back in.')})})}}
+function ask(h,p,ok,f){d.innerHTML=`<h1>${h}</h1><p>${p}</p><div class="end"><button class="b" id="no">Cancel</button><button class="b p" id="ok">${ok}</button></div>`;d.showModal();no.onclick=()=>d.close();document.getElementById('ok').onclick=()=>{d.close();f()}}
+function form(i){const x=items[i]||{n:'',c:''};d.innerHTML=`<h1>${i==null?'New item':'Edit item'}</h1><label>Name<input id="n" value="${x.n}"></label><label>Code<input id="c" value="${x.c}" ${i==null?'':'disabled'}><span class="hint">Cannot be changed later</span></label><p class="err" id="e"></p><div class="end">${i==null?'':'<button class="b" id="del" style="margin-right:auto">Delete</button>'}<button class="b" id="no">Cancel</button><button class="b p" id="ok">Save</button></div>`;d.showModal();
+ no.onclick=()=>d.close();if(i!=null)del.onclick=()=>{if(x.s==='Out'){e.textContent='This item is out on loan. Take it back first.';return}ask('Delete this item?','This cannot be undone.','Delete',()=>{items.splice(i,1);draw();toast('Item deleted.')})};
+ ok.onclick=()=>{if(!n.value.trim()||!c.value.trim()){e.textContent='Fill in the name and the code.';return}if(n.value.length>40){e.textContent='The name can have 40 letters at most.';return}if(items.some((y,k)=>k!==i&&y.c===c.value.trim())){e.textContent='Another item has this code.';return}
+  if(i==null)items.push({n:n.value.trim(),c:c.value.trim(),s:'In'});else x.n=n.value.trim();d.close();draw();toast('Item saved.')}}
+function lend(){const f=items.filter(x=>x.s==='In');d.innerHTML=`<h1>Lend an item</h1><label>Item<select id="li">${f.map(x=>`<option>${x.n}`).join('')}</select></label><label>Borrower<input id="lw"></label><label>Phone<input id="lp"></label><p class="hint">Due in 7 days</p><p class="err" id="e"></p><div class="end"><button class="b" id="no">Cancel</button><button class="b p" id="ok">Lend</button></div>`;d.showModal();no.onclick=()=>d.close();
+ ok.onclick=()=>{if(!lw.value.trim()){e.textContent='Fill in the borrower.';return}items.find(x=>x.n===li.value).s='Out';loans.push({i:li.value,w:lw.value,p:lp.value,due:'4 Jan',b:branch});d.close();draw();toast('Lent until 4 Jan.')}}
+document.querySelectorAll('nav [data-v]').forEach(b=>b.onclick=()=>{v=b.dataset.v;draw()});draw();
+</script></html>

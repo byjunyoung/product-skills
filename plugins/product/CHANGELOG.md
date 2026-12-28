@@ -1,5 +1,12 @@
 # product
 
+## 2.1.0 — 2026-12-28
+
+- **`/product:manual` writes the user manual, and brings it up to date after a release.** A first page, and a page for each menu with the steps of every task and a GIF of the real screen. `whats-new` tells people once what changed; nothing here kept what they open afterwards. Tried twice on an invented release without the skill, Claude already followed the screen where the notice was wrong, so that is one line here. What it left out both times was any picture. So the skill holds the shape, the GIFs, what is closed and to whom, and a script that finds a task without a GIF and a page nobody can reach
+- A GIF made by the script keeps a message that goes away by itself in its last picture: `recording.md` says how. Three of the first trial runs had lost it at some point
+- `/product:whats-new` ends by naming the pages of the manual that the release makes wrong
+- `manual.target`, `manual.dir`, `manual.page` and `manual.recording_seconds` are new. No setting that was there has changed
+
 ## 2.0.3 — 2026-12-28
 
 - **`/product:prd` and `/product:review` ask what happens when a role or a setting changes while somebody is in the middle of something**: what becomes of what they had open, and what they see next. On an invented spec with that gap in it, two of three readers had met it only in part; with the question both of two named it. The run is in `skills/prd/proof/run-2026-12-28.md`

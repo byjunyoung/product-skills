@@ -843,6 +843,19 @@ whats_new:
   recording_seconds: [4, 17]   # the shortest and the longest a GIF may be. null: as long as the change needs
 
 # =============================================================================
+# The user manual
+# =============================================================================
+# How to use the product as it is now: a first page, and a page for each menu with a GIF for each task.
+manual:
+  target: markdown             # markdown | notion. null asks
+  dir: "./docs/manual"         # index.md, a file for each menu and a folder of GIFs. null asks. With notion a new
+                               # manual is written here first, and the pages are made from it
+  page: null                   # the Notion page the manual is, or is to be made under. null asks. Read only with
+                               # target: notion
+  recording_seconds: [4, 30]   # the shortest and the longest a GIF may be. A task has more steps than a change,
+                               # so it may run longer than one of What's new. null: as long as the task needs
+
+# =============================================================================
 # Tools and exceptions
 # =============================================================================
 tools:

@@ -63,6 +63,7 @@ flowchart LR
     task --> qa
     qa -->|결함| task
     qa --> notes["whats-new<br/>바뀐 것마다<br/>GIF 하나"]
+    notes --> manual["manual<br/>지금 화면대로<br/>쓰는 법"]
 ```
 
 | 스킬 | 하는 일 |
@@ -77,6 +78,7 @@ flowchart LR
 | `/product:build` | 시안을 제품 코드에 풀 리퀘스트(변경 제안)로 넣습니다. 내 프로젝트라면 데이터를 보관하는 화면 뒤의 서버도 함께 만듭니다. 기기는 살 부품, 조립 순서, 기기 속 프로그램을 만듭니다 |
 | `/product:qa` | 돌아가는 화면이나 다 만든 기기를 시안과 일감의 완료 조건에 견줍니다. 확인한 줄마다 증거를 남깁니다 |
 | `/product:whats-new` | 가벼운 릴리즈 노트입니다. 배포로 바뀐 것을 쓰는 사람에게 알립니다. 어디가, 누구에게, 무엇을 해야 하는지 적고, 바뀐 것마다 실제 화면을 GIF로 보여 줍니다 |
+| `/product:manual` | 사용 매뉴얼을 씁니다. 메뉴마다 한 쪽이고, 할 일마다 순서와 GIF가 있습니다. 배포 뒤에는 그 배포로 틀리게 된 쪽만 고칩니다 |
 | `/product:slides` | 문서나 숫자로 발표 자료를 만듭니다. 여러분의 템플릿을 따르고, Figma Slides나 PDF로 저장되는 HTML 파일로 나옵니다 |
 | `/product:worklog` | 움직인 일과 정한 일을 하루 한 파일로 적습니다. 나중에 기간을 정해 자기 평가에 쓸 문장으로 바꿉니다 |
 
@@ -175,6 +177,7 @@ flowchart LR
 | `review` | 문제 18개를 심은 기획서·디자인·일감 다섯 개, Figma 없이 | [`review/proof/together`](plugins/product/skills/review/proof/together/run-2026-12-25.md) |
 | `design`, `prototype`, `slides` | 짧은 기획서에서 화면, 움직이는 시제품, 발표 자료까지, Figma 없이 | [`design/proof`](plugins/product/skills/design/proof/without-figma.md) |
 | `whats-new` | 바뀐 것 다섯 가지를 적은 공지, 하나는 찍을 화면이 없음 | [`whats-new/proof`](plugins/product/skills/whats-new/proof/README.md) |
+| `manual` | 공지가 세 군데 틀린 배포 뒤에 매뉴얼을 맞춰 고침 | [`manual/proof`](plugins/product/skills/manual/proof/README.md) |
 | `prototype`, `qa` | 결함을 심은 화면, 그리고 시제품 | [`qa/proof`](plugins/product/skills/qa/proof/README.md) |
 | `sketch`, `design`, `prototype` | 책상 위 조명을 한 문장에서 형태까지 | [`sketch/proof`](plugins/product/skills/sketch/proof/README.md) |
 | `review`, `build` | 앱과 함께 쓰는 타이머에 심어 둔 문제 일곱 가지, 적은 예산으로 조명을 만드는 계획 | [`review/proof/body`](plugins/product/skills/review/proof/body/README.md), [`build/proof`](plugins/product/skills/build/proof/device.md) |
@@ -200,8 +203,8 @@ flowchart LR
 |---|---|---|---|
 | **Figma**(Anthropic 공식 마켓플레이스의 `figma` 플러그인) | `design` `review` `prototype` `build` `qa` `slides` `sketch` `prd` `task` | 시안을 Figma에서 읽고 그립니다. 그리려면 편집 좌석이 있어야 합니다 | 폴더 안의 HTML 파일이나 그림 |
 | **GitHub**(로그인된 `gh` 명령) | `task` `build` `prototype` `review` `qa` `worklog` `whats-new` | 일감은 이슈가 되고, 코드는 풀 리퀘스트가 됩니다 | 일감은 파일로 둡니다. 코드는 브랜치와 풀 리퀘스트에 넣을 글까지 만듭니다 |
-| **Notion** | `prd` `task` `review` `design` `sketch` `qa` `worklog` `whats-new` | 기획서, 일감, 새 소식을 Notion에 둡니다 | 폴더 안의 파일 |
-| **Slack** | `prd` `task` `qa` `worklog` `whats-new` | 링크로 대화를 읽고, 일지에 그날 메시지를 담습니다 | 대화를 붙여 넣습니다. 일지에는 읽지 않았다고 적습니다 |
+| **Notion** | `prd` `task` `review` `design` `sketch` `qa` `worklog` `whats-new` `manual` | 기획서, 일감, 새 소식을 Notion에 둡니다 | 폴더 안의 파일 |
+| **Slack** | `prd` `task` `qa` `worklog` `whats-new` `manual` | 링크로 대화를 읽고, 일지에 그날 메시지를 담습니다 | 대화를 붙여 넣습니다. 일지에는 읽지 않았다고 적습니다 |
 | **Google Calendar** | `worklog` | 일지에 그날 회의를 담습니다 | 일지에 읽지 않았다고 적습니다 |
 | **3D Builds**(Claude가 직접 만드는 3D 모델, Artifacts 연결) | 기기를 다루는 `design` | 브라우저에서 돌려 보고 움직여 보는 모델을 만듭니다. 여러분의 claude.ai 계정에 저장되므로 처음 만들기 전에 묻습니다 | CAD 스킬이 있으면 그것으로, 없으면 실제 비율의 도면으로 |
 

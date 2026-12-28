@@ -18,6 +18,7 @@ A list of finished work names tickets. The people who use the product, or answer
 
 ## When NOT to invoke
 
+- How to use the product, whatever the release → `/product:manual`
 - What one person did in a day or a quarter → `/product:worklog`
 - Checking that the release does what it should → `/product:qa`, before this
 - The full record of a release: every version, every fix, or a changelog for the developers who use a library. This one is short on purpose, and holds only what somebody will meet on a screen
@@ -89,6 +90,7 @@ The file opens with `# What's new in <product>`, in the language of the notes, a
 - **Any change whose GIF could not be made**, by name and with what is in the way. The notes are then a draft, and are called one
 - What was left out as internal, what disagreed, and what nobody has checked
 - What was typed or saved while recording, or that nothing was
+- Where there is a manual, in `manual.dir` or at `manual.page`: which of its pages this release makes wrong, for `/product:manual`
 
 ## Constraints
 

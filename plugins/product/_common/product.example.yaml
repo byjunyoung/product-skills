@@ -47,6 +47,11 @@
 # whats_new:
 #   page: "https://www.notion.so/Release-notes-0123456789abcdef0123456789abcdef"
 
+## --- The user manual -------------------------------------------------------------
+## The Notion page the manual is, or is to be made under, read only with target: notion. null: asked.
+# manual:
+#   page: "https://www.notion.so/User-manual-0123456789abcdef0123456789abcdef"
+
 ## --- Outside references ---------------------------------------------------------
 ## Screen-reference services connected to your Claude, by the name your client lists.
 ## Looked at only when the file has no precedent. null: the lookup is skipped.

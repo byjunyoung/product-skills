@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """What /product:whats-new promises: above all, that no entry goes without a GIF that moves."""
-import re, struct, subprocess, sys, tempfile
+import os, re, site, struct, subprocess, sys, tempfile
 from pathlib import Path
 from skill_docs import P, Skill
 
@@ -35,7 +35,9 @@ with tempfile.TemporaryDirectory() as d:
 
     def run(text, *more):
         (d / "n.md").write_text(text, encoding="utf-8")
-        r = subprocess.run([sys.executable, str(CHECK), str(d / "n.md"), *more], capture_output=True, text=True, cwd=d)
+        # HOME is the temp dir, so this machine's own ~/.claude/product.yaml cannot change the actions.
+        env = dict(os.environ, HOME=str(d), PYTHONUSERBASE=site.getuserbase())
+        r = subprocess.run([sys.executable, str(CHECK), str(d / "n.md"), *more], capture_output=True, text=True, cwd=d, env=env)
         return r.returncode, r.stdout + r.stderr
 
     A = ("--actions", "Tell customers,Know it,None")

@@ -31,6 +31,8 @@ class Skill:
         d = re.search(r"^description:\s*(.*)$", s, re.M)
         c("the description is 500 characters or fewer and lists its triggers",
           bool(d) and len(d.group(1)) <= 500 and f'Triggers - "/product:{self.name}"' in d.group(1), str(len(d.group(1))) if d else "")
+        # A long list of skills is cut at some 200 characters each; what starts a skill has to stand before that.
+        c("the triggers begin within 125 characters", bool(d) and 0 < d.group(1).find("Triggers - ") <= 125)
         c("has both invoke sections", "## When to invoke" in s and "## When NOT to invoke" in s)
         missing = [f for f in companions if f not in self.docs]
         c("every companion is there", not missing, str(missing))

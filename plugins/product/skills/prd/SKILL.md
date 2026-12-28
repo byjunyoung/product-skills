@@ -1,6 +1,6 @@
 ---
 name: prd
-description: Writes or extends the spec, the document that says what to build, from the material you have, with a recommended answer in every gap, checked for contradictions and missing cases, in markdown files by default or in a repo or Notion by setting. Triggers - "/product:prd", "write the spec", "write the PRD", "add a feature entry", "add a user group", "기획서 써줘", "PRD 작성", "PRD 보강", "기능 항목 추가", "사용자 그룹 추가".
+description: Writes or extends the spec, with a recommended answer in every gap, as markdown, in a repo or in Notion. Triggers - "/product:prd", "기획서 써줘", "PRD 작성", "PRD 보강", "기능 항목 추가", "사용자 그룹 추가", "write the spec", "write the PRD", "add a feature entry", "add a user group".
 allowed-tools: AskUserQuestion, Read, Write, Edit, Bash, Glob, Grep, Agent, WebSearch, WebFetch, mcp__plugin_figma_figma__get_metadata, mcp__claude_ai_Slack__slack_read_thread, mcp__claude_ai_Slack__slack_read_channel, mcp__claude_ai_Notion__notion-fetch, mcp__claude_ai_Notion__notion-search, mcp__claude_ai_Notion__notion-duplicate-page, mcp__claude_ai_Notion__notion-create-pages, mcp__claude_ai_Notion__notion-update-page, mcp__claude_ai_Notion__notion-query-data-sources
 ---
 

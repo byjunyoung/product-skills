@@ -1,6 +1,6 @@
 ---
 name: whats-new
-description: Writes a short What's new for the people who use or run the product - per change, what is different, a GIF of the real screen, where it is, who it reaches and what they have to do - from finished tasks, a release notice or a list. Triggers - "/product:whats-new", "write the what's new", "write the release notes", "announce this release", "릴리즈 노트 써줘", "배포 공지 정리해줘", "이번 배포 바뀐 점 알려줘".
+description: Writes a short What's new for the people a release reaches, with a GIF of the real screen per change. Triggers - "/product:whats-new", "릴리즈 노트 써줘", "배포 공지 정리해줘", "이번 배포 바뀐 점 알려줘", "write the what's new", "write the release notes", "announce this release".
 allowed-tools: AskUserQuestion, Bash, Read, Write, Edit, Glob, Grep, mcp__claude_ai_Notion__notion-fetch, mcp__claude_ai_Notion__notion-search, mcp__claude_ai_Notion__notion-create-pages, mcp__claude_ai_Notion__notion-create-file-upload, mcp__claude_ai_Slack__slack_read_thread, mcp__claude_ai_Slack__slack_send_message_draft, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__find, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__javascript_tool, mcp__claude-in-chrome__gif_creator
 ---
 

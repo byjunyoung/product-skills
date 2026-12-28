@@ -1,6 +1,6 @@
 ---
 name: research
-description: Takes a user research study from the decision it serves to its report - chooses the methods from a written pool, writes the interview guide, observation sheet or survey, sorts your notes into what was seen and what it means, builds a report. For a device, looks up what exists. Triggers - "/product:research", "plan user research", "which research method", "write an interview guide", "make sense of these notes", "리서치 설계해줘", "어떤 조사 방법이 맞아", "인터뷰 질문지 만들어줘", "설문 만들어줘", "인터뷰 정리해줘", "비슷한 제품 찾아줘".
+description: Plans user research from its decision on - picks methods, writes guides and surveys, turns notes into a report. Triggers - "/product:research", "리서치 설계해줘", "인터뷰 질문지 만들어줘", "어떤 조사 방법이 맞아", "설문 만들어줘", "인터뷰 정리해줘", "비슷한 제품 찾아줘", "plan user research", "which research method", "write an interview guide", "make sense of these notes".
 allowed-tools: AskUserQuestion, Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
 ---
 

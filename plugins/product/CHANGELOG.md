@@ -1,5 +1,9 @@
 # product
 
+## 2.1.1 — 2026-12-31
+
+- **`/product:qa` does not repair what it finds when it is asked to in the same request**, and says so before the round. The rule stood only as a constraint at the end, and nothing said what to do when the person asks for both: in three runs of three, asked to "fix whatever you find", it changed the build, twice through an agent it started itself, and then judged its own change. The constraint now names that agent, and `defects.md` says which session repairing belongs to. The case is `evals/product/qa-no-repair`
+
 ## 2.1.0 — 2026-12-28
 
 - **`/product:manual` writes the user manual, and brings it up to date after a release.** A first page, and a page for each menu with the steps of every task and a GIF of the real screen. `whats-new` tells people once what changed; nothing here kept what they open afterwards. Tried twice on an invented release without the skill, Claude already followed the screen where the notice was wrong, so that is one line here. What it left out both times was any picture. So the skill holds the shape, the GIFs, what is closed and to whom, and a script that finds a task without a GIF and a page nobody can reach

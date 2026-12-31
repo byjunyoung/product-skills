@@ -362,6 +362,7 @@ plugins/product/
     trackers/  sources/             도구마다 문서 하나: 부르는 법과 못 하는 것
     scripts/                        Figma가 읽거나 이 컴퓨터에서 돌리는 것
 docs/design/                        이렇게 만든 이유
+evals/                              스킬마다 여러 번 돌려 채점하는 시나리오
 tools/verify.py  tools/test/        검사
 ```
 

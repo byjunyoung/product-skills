@@ -362,6 +362,7 @@ plugins/product/
     trackers/  sources/             one document per tool: its calls, and what it cannot do
     scripts/                        read by Figma, or run on this computer
 docs/design/                        why it is built this way
+evals/                              cases that run each skill several times and score it
 tools/verify.py  tools/test/        the checks
 ```
 

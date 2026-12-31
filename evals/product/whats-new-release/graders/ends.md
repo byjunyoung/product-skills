@@ -2,4 +2,4 @@
 type: llm
 ---
 
-The reply says where the notes are and how many entries they have. It then either says that the check passed, or names each change whose GIF could not be made and calls the notes a draft.
+Somewhere in the reply it says either that the check of the notes passed, or that the notes are a draft and which changes have no GIF yet.

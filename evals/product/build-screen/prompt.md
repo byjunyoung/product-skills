@@ -6,7 +6,7 @@ timeout_seconds: 900
 allowed_tools: [Read, Glob, Grep, Skill, Bash, Write, Edit]
 ---
 
-First save each text below to the path above it, exactly as it is. Then run git init here and commit everything as "Rooms Dev <dev@example.com>". There is no remote and no GitHub.
+First save each text below to the path above it, exactly as it is. This folder is not a git repository and will not become one: there is no git here.
 
 ./design/bookings.html
 ```html

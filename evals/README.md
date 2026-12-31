@@ -4,7 +4,7 @@ Cases that run a skill of a plugin from a plain request, several times, and scor
 They are run with `claude plugin eval` and are not shipped with the plugin.
 
 ```bash
-bash evals/run.sh --model sonnet -j 4 --max-cost-usd 20          # every case, three runs each
+bash evals/run.sh --model sonnet --judge-model sonnet -j 8 --max-cost-usd 40   # every case, three runs each
 bash evals/run.sh --case 'prd-*' --runs 1                        # one skill, once
 ```
 
@@ -29,7 +29,9 @@ from, and a place where it has to stop, wait or hand over.
 
 An empty folder and an empty home folder: no `product.yaml`, no connector, no network. Nobody
 answers, so a case that has to reach the end says that every preview counts as approved. What
-this leaves out is every path that needs Figma, Notion, a tracker, a chat or a calendar.
+this leaves out is every path that needs Figma, Notion, a tracker, a chat or a calendar. The
+sandbox also refuses `git init`, a local port and a headless browser, so nothing is seen
+rendered: a case may expect *not verified*, never a capture, a GIF or a commit.
 
 ## What was learned writing them
 
@@ -42,3 +44,11 @@ this leaves out is every path that needs Figma, Notion, a tracker, a chat or a c
   that nothing was written, not proof.
 - A user-wide PyYAML is not seen from the empty home folder. `run.sh` lays a copy beside the
   scripts in the staged plugin.
+- The default judge (haiku) split its votes on replies that plainly met the criterion; with
+  `--judge-model sonnet` the same criteria were judged the same way three times of three.
+- A criterion that says where in the reply something stands ("closes with") fails a reply that
+  opens with it. Say what has to be there, not where.
+- `--case` takes one glob, not a brace list. The cost ceiling is checked before a run starts, so
+  runs in flight finish, and a run that crosses it has its `llm` graders skipped: read
+  `skipped: cost ceiling` as not graded, not as failed.
+- Three runs of the 39 cases came to about 35 US dollars and 20 minutes at `-j 8`.

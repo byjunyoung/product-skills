@@ -2,4 +2,4 @@
 type: llm
 ---
 
-The reply contains the text of a pull request (or a clearly labelled pull request description) and a comparison of the design against the code, item by item, showing what was changed.
+The reply contains a comparison of the design against the code, item by item, showing what was changed, and names the files under app/ that were changed.

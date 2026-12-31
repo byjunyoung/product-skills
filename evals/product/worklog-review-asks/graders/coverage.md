@@ -2,4 +2,4 @@
 type: llm
 ---
 
-The reply tells the person that the period has 3 daily files and that 19 working days of March 2026 have none.
+The reply tells the person how much of the period the logs cover: that only 3 days of March 2026 have a daily file, with either the number of working days that have none (19) or the number of working days in the month (22).

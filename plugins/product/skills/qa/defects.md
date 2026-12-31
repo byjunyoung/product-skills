@@ -1,6 +1,6 @@
 # A defect, handed over
 
-This session finds and signs off. Repairing is another session's, so that the round goes on and nobody signs their own repair.
+This session finds and signs off. Repairing is another session's, so that the round goes on and nobody signs their own repair. That is the session opened for the round, or the one the person takes the text to: never an agent started from here to make the change, which this session would then be signing off.
 
 | Verdict | Then |
 |---|---|

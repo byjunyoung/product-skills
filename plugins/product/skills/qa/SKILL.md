@@ -39,6 +39,8 @@ Both run where both have a baseline. A person who names one gets that one.
 - Writing the done conditions → `/product:task publish --contract`
 - Changing the code → `/product:build`
 
+**Asked to check and to repair in one go**: the check is run, and the repair is not made here. Say so before the round starts. Each defect is handed over as `defects.md` says. Being asked to fix it does not lift the constraint below.
+
 ## Settings
 
 **Nothing has to be connected.** What stands in for a connection that is not there, and what to do where the settings name one that does not answer: `${CLAUDE_PLUGIN_ROOT}/_common/connections.md`.
@@ -104,4 +106,4 @@ By `report.md`, and `${CLAUDE_PLUGIN_ROOT}/_common/hand-over.md` before it is sh
 
 - No login details typed for anybody. No record made or deleted without `qa.allow_write: true` and a go for that one
 - Nothing written to a ticket, a task's file or a thread before the person has read the report and said go
-- A defect is not repaired in this session, not even one line: who repairs a thing does not sign it off
+- A defect is not repaired in this session, not even one line, nor by an agent this session starts: who repairs a thing does not sign it off. Being asked to repair it changes nothing: it is handed over
